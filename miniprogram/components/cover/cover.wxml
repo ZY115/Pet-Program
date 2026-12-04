@@ -1,0 +1,6 @@
+<view class="cv {{ratio ? 'cv--ratio' : ''}}" style="border-radius: {{radius}}; {{ratio ? 'padding-top:' + padTop : ''}}">
+  <image wx:if="{{url}}" class="cv-img" src="{{url}}" mode="aspectFill" lazy-load />
+  <view wx:else class="cv-ph" style="{{color ? 'background:' + color : ''}}">
+    <text class="cv-text">{{text || '图片占位'}}</text>
+  </view>
+</view>

@@ -1,0 +1,29 @@
+{
+  "description": "崃撒欢·携宠游邛崃（Demo）。当前为 Demo 专用 AppID，正式上线前换成甲方主体的 AppID。",
+  "projectname": "laisahuan",
+  "appid": "wx56f92345d26ddcdc",
+  "compileType": "miniprogram",
+  "miniprogramRoot": "miniprogram/",
+  "setting": {
+    "urlCheck": false,
+    "es6": true,
+    "enhance": true,
+    "postcss": true,
+    "minified": true,
+    "minifyWXML": true,
+    "minifyWXSS": true,
+    "ignoreUploadUnusedFiles": true,
+    "showShadowRootInWxmlPanel": true,
+    "compileHotReLoad": true,
+    "packNpmManually": false
+  },
+  "packOptions": {
+    "ignore": [],
+    "include": []
+  },
+  "condition": {},
+  "editorSetting": {
+    "tabIndent": "insertSpaces",
+    "tabSize": 2
+  }
+}

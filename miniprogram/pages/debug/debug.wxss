@@ -1,0 +1,13 @@
+.tip { margin: 24rpx 24rpx 0; font-size: 24rpx; color: #8a9690; }
+.group-title { font-size: 28rpx; font-weight: 600; margin-bottom: 12rpx; }
+.opts { display: flex; flex-wrap: wrap; }
+.opts .chip { margin-bottom: 12rpx; }
+.kv { display: flex; justify-content: space-between; align-items: center; padding: 14rpx 0; font-size: 26rpx; border-bottom: 1rpx solid #f1f4f2; }
+.kv:last-child { border-bottom: 0; }
+.warn { color: #e5484d; }
+.link { color: #2e8b63; font-size: 24rpx; }
+.anchor-btn { margin-top: 16rpx; }
+.actions { display: flex; }
+.actions .btn { flex: 1; margin-right: 16rpx; }
+.actions .btn:last-child { margin-right: 0; }
+.danger { color: #e5484d; border-color: #e5484d; }

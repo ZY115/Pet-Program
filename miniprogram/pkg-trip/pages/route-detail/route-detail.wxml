@@ -1,0 +1,25 @@
+<view class="page">
+  <dev-placeholder title="路线详情（简版）" desc="已接通数据：时间轴、补给点、避坑提示、费用预估。海拔剖面图、轨迹地图、路书海报与报名入口在 M1 完成。" />
+  <state-view status="{{routeStatus}}" error-msg="{{routeError}}" bind:retry="load">
+    <view class="section card">
+      <view class="section-title">{{route.title}}</view>
+      <view class="muted">{{route.themeName}} · {{route.distanceKm}}km · 爬升 {{route.climbM}}m · {{route.difficultyText}} · {{route.surface}}</view>
+      <view class="muted">{{route.elevationText}} · 预估 {{route.costText}}</view>
+    </view>
+    <view class="section card">
+      <view class="section-title">行程时间轴</view>
+      <view wx:for="{{route.timeline}}" wx:key="index" class="tl">
+        <text class="tl-time">{{item.time}}</text>
+        <view class="flex-1">
+          <view><text class="tag tag--gray">{{item.kindText}}</text>{{item.title}}</view>
+          <view class="muted">{{item.desc}}</view>
+        </view>
+      </view>
+    </view>
+    <view class="section card">
+      <view class="section-title">避坑提示</view>
+      <view wx:for="{{route.tips}}" wx:key="type" class="muted tip">· {{item.text}}</view>
+    </view>
+  </state-view>
+  <demo-badge />
+</view>

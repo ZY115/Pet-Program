@@ -1,0 +1,45 @@
+<view class="page page--tab">
+  <view class="planner" bindtap="openPlanner">
+    <view>
+      <view class="bold">智能行程生成</view>
+      <view class="muted">选天数、宠物体型和偏好，一键生成携宠行程</view>
+    </view>
+    <view class="btn btn--accent btn--small">去生成</view>
+  </view>
+
+  <view class="filters">
+    <scroll-view wx:for="{{groups}}" wx:for-item="group" wx:key="key" scroll-x class="chips filter-row" enhanced show-scrollbar="{{false}}">
+      <view
+        wx:for="{{group.options}}"
+        wx:key="value"
+        class="chip {{filters[group.key] === item.value ? 'chip--on' : ''}}"
+        data-key="{{group.key}}"
+        data-value="{{item.value}}"
+        bindtap="onFilter"
+      >{{item.label}}</view>
+    </scroll-view>
+  </view>
+
+  <state-view status="{{routesStatus}}" error-msg="{{routesError}}" empty-text="没有符合条件的路线" empty-desc="试试放宽犬型或季节条件" bind:retry="load">
+    <view class="section">
+      <view wx:for="{{routes.list}}" wx:key="_id" class="route" data-id="{{item._id}}" bindtap="openRoute">
+        <view class="route-cover">
+          <cover image="{{item.cover}}" text="{{item.themeName}}" radius="24rpx 24rpx 0 0" />
+          <text class="route-theme">{{item.themeName}}</text>
+        </view>
+        <view class="route-body">
+          <view class="route-title">{{item.title}}</view>
+          <view class="muted">{{item.metaText}}</view>
+          <view class="route-tags">
+            <text class="tag">{{item.sizeText}}</text>
+            <text class="tag tag--gray">{{item.seasonText}}</text>
+            <text wx:if="{{item.waterOk}}" class="tag tag--gray">可下水</text>
+            <text class="price route-cost">{{item.costText}}</text>
+          </view>
+        </view>
+      </view>
+    </view>
+  </state-view>
+
+  <demo-badge />
+</view>

@@ -1,0 +1,18 @@
+.hero { display: flex; align-items: center; padding: 32rpx 24rpx; background: linear-gradient(135deg, #2e8b63, #5bb26f); color: #fff; }
+.hero-ip { width: 132rpx; height: 132rpx; border-radius: 50%; background: rgba(255, 255, 255, 0.22); border: 2rpx dashed rgba(255, 255, 255, 0.7); display: flex; align-items: center; justify-content: center; text-align: center; font-size: 20rpx; padding: 12rpx; box-sizing: border-box; }
+.hero-text { margin-left: 24rpx; }
+.hero-title { font-size: 40rpx; font-weight: 700; }
+.hero-sub { margin-top: 8rpx; font-size: 24rpx; opacity: 0.9; }
+.loc { display: flex; align-items: center; padding: 20rpx 24rpx 0; font-size: 26rpx; }
+.loc-dot { width: 14rpx; height: 14rpx; border-radius: 50%; background: #3a82f7; margin-right: 12rpx; }
+.entries { display: flex; flex-wrap: wrap; margin: 24rpx 24rpx 0; padding: 16rpx 0; background: #fff; border-radius: 24rpx; }
+.entry { width: 25%; display: flex; flex-direction: column; align-items: center; padding: 16rpx 0; }
+.entry-icon { width: 80rpx; height: 80rpx; line-height: 80rpx; text-align: center; border-radius: 24rpx; color: #fff; font-size: 34rpx; font-weight: 600; }
+.entry-name { margin-top: 10rpx; font-size: 24rpx; color: #5b6b62; }
+.challenge { padding: 24rpx; border-radius: 24rpx; background: linear-gradient(135deg, #fff1e6, #ffe2cc); }
+.route-scroll { white-space: nowrap; }
+.route-card { display: inline-block; width: 440rpx; margin-right: 20rpx; background: #fff; border-radius: 16rpx; overflow: hidden; vertical-align: top; }
+.route-cover { height: 220rpx; }
+.route-body { padding: 16rpx 20rpx; white-space: normal; }
+.act .muted { margin-top: 8rpx; }
+.nearby-item + .nearby-item { margin-top: 16rpx; }

@@ -1,0 +1,4 @@
+.tl { display: flex; padding: 14rpx 0; border-bottom: 1rpx solid #f1f4f2; font-size: 26rpx; }
+.tl:last-child { border-bottom: 0; }
+.tl-time { width: 120rpx; flex-shrink: 0; color: #2e8b63; font-weight: 600; }
+.tip { padding: 6rpx 0; }

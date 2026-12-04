@@ -1,0 +1,4 @@
+{
+  "desc": "Demo 阶段禁止被微信搜索索引，正式上线前再放开",
+  "rules": [{ "action": "disallow", "page": "*" }]
+}

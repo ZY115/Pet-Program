@@ -1,0 +1,10 @@
+.planner { display: flex; align-items: center; justify-content: space-between; margin: 24rpx 24rpx 0; padding: 24rpx; border-radius: 24rpx; background: linear-gradient(135deg, #fff1e6, #ffe2cc); }
+.filters { padding-top: 8rpx; }
+.filter-row { padding-top: 8rpx; padding-bottom: 8rpx; }
+.route { margin-bottom: 24rpx; border-radius: 24rpx; background: #fff; overflow: hidden; }
+.route-cover { position: relative; height: 300rpx; }
+.route-theme { position: absolute; left: 20rpx; top: 20rpx; padding: 4rpx 16rpx; border-radius: 999rpx; background: rgba(0, 0, 0, 0.45); color: #fff; font-size: 22rpx; }
+.route-body { padding: 20rpx 24rpx 24rpx; }
+.route-title { font-size: 32rpx; font-weight: 600; margin-bottom: 8rpx; }
+.route-tags { display: flex; align-items: center; margin-top: 12rpx; }
+.route-cost { margin-left: auto; }

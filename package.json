@@ -1,0 +1,44 @@
+{
+  "name": "laisahuan-miniprogram",
+  "version": "0.1.0",
+  "private": true,
+  "description": "崃撒欢·携宠游邛崃 微信小程序（Demo / Mock 数据版）",
+  "scripts": {
+    "prepare": "git config core.hooksPath .githooks || true",
+    "postinstall": "node scripts/copy-vendor.js",
+    "mock": "node mock/generate.js",
+    "icons": "node scripts/gen-icons.js",
+    "avatar": "node scripts/gen-avatar.js",
+    "build:info": "node scripts/build-info.js",
+    "lint": "eslint .",
+    "test": "jest --selectProjects unit contract component",
+    "test:unit": "jest --selectProjects unit",
+    "test:cov": "jest --selectProjects unit contract --coverage",
+    "test:e2e": "jest -c tests/e2e/jest.config.js --runInBand",
+    "size": "node scripts/check-size.js",
+    "check": "npm run lint && npm test && npm run size",
+    "doctor": "node scripts/doctor.js",
+    "admin": "node scripts/serve-admin.js",
+    "phone": "node scripts/devtools.js phone",
+    "qr": "node scripts/devtools.js qr",
+    "upload": "node scripts/devtools.js upload",
+    "ci:preview": "node scripts/ci.js preview",
+    "ci:upload": "node scripts/ci.js upload"
+  },
+  "engines": {
+    "node": ">=22"
+  },
+  "dependencies": {
+    "echarts": "^6.1.0"
+  },
+  "devDependencies": {
+    "@eslint/js": "^8.57.1",
+    "eslint": "^8.57.1",
+    "globals": "^17.15.0",
+    "jest": "^29.7.0",
+    "jest-environment-jsdom": "^29.7.0",
+    "miniprogram-automator": "^0.13.0",
+    "miniprogram-ci": "^2.1.31",
+    "miniprogram-simulate": "^1.7.0"
+  }
+}

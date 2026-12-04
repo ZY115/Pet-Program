@@ -1,0 +1,4 @@
+.dp { margin: 24rpx; padding: 24rpx; border-radius: 16rpx; border: 2rpx dashed #ff8a3d; background: #fffaf5; }
+.dp-tag { display: inline-block; padding: 2rpx 14rpx; border-radius: 8rpx; background: #ff8a3d; color: #fff; font-size: 22rpx; }
+.dp-title { margin-top: 12rpx; font-size: 28rpx; font-weight: 600; color: #1f2a24; }
+.dp-desc { margin-top: 8rpx; font-size: 24rpx; color: #8a9690; line-height: 1.6; }

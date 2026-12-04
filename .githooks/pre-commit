@@ -1,0 +1,29 @@
+#!/bin/sh
+# 提交前检查（由 npm ci / npm install 自动启用：git config core.hooksPath .githooks）
+# 1. 拦截密钥与个人配置  2. Mock 数据与生成器一致  3. lint + 单元 / 契约 / 组件测试
+# 紧急情况可用 git commit --no-verify 跳过，但合并前必须补跑 npm run check。
+
+staged=$(git diff --cached --name-only --diff-filter=ACMR)
+
+blocked=$(printf '%s\n' "$staged" | grep -E '(^|/)[^/]+\.key$|project\.private\.config\.json$|^keys/' | grep -v '^keys/README\.md$')
+if [ -n "$blocked" ]; then
+  echo "✗ 以下文件不允许提交（密钥 / 个人配置）："
+  printf '  %s\n' $blocked
+  echo "  请执行：git reset HEAD <文件>"
+  exit 1
+fi
+
+node mock/generate.js > /dev/null || exit 1
+if ! git diff --quiet -- miniprogram/mock-data admin/data; then
+  echo "✗ Mock 数据与 mock/generate.js 不一致（已重新生成）。"
+  echo "  请检查后执行：git add miniprogram/mock-data admin/data，再提交。"
+  exit 1
+fi
+
+npm run --silent lint || { echo "✗ 代码规范检查未通过"; exit 1; }
+npx jest --selectProjects unit contract component --silent > /tmp/laisahuan-precommit.log 2>&1 || {
+  tail -40 /tmp/laisahuan-precommit.log
+  echo "✗ 测试未通过"
+  exit 1
+}
+echo "✓ 提交前检查通过"

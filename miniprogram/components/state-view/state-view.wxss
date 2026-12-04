@@ -1,0 +1,12 @@
+.sv-skeleton { padding: 0 24rpx; }
+.sv-row { display: flex; padding: 24rpx 0; }
+.sv-thumb { width: 160rpx; height: 120rpx; border-radius: 16rpx; background: #e9eeeb; }
+.sv-lines { flex: 1; margin-left: 24rpx; }
+.sv-line { height: 28rpx; margin: 12rpx 0 24rpx; border-radius: 8rpx; background: #e9eeeb; }
+.sv-line--short { width: 60%; }
+.sv-box { display: flex; flex-direction: column; align-items: center; padding: 80rpx 48rpx; text-align: center; }
+.sv-icon { width: 120rpx; height: 120rpx; line-height: 120rpx; border-radius: 50%; background: #e6f3ec; color: #2e8b63; font-size: 48rpx; font-weight: 600; }
+.sv-icon--error { background: #fdecec; color: #e5484d; }
+.sv-title { margin-top: 24rpx; font-size: 30rpx; color: #1f2a24; }
+.sv-desc { margin-top: 8rpx; font-size: 24rpx; color: #8a9690; }
+.sv-btn { margin-top: 32rpx; padding: 14rpx 48rpx; border-radius: 999rpx; border: 2rpx solid #2e8b63; color: #2e8b63; font-size: 26rpx; }

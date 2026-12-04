@@ -1,0 +1,1 @@
+{ "component": true, "usingComponents": { "cover": "/components/cover/cover", "access-tag": "/components/access-tag/access-tag" } }

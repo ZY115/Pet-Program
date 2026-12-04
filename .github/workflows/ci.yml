@@ -1,0 +1,37 @@
+# 每次推送到 main、每个合并请求自动检查。
+# E2E 依赖微信开发者工具（只有 macOS / Windows 图形界面版），不在这里跑，合并前在本机执行 npm run test:e2e。
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version-file: .nvmrc
+          cache: npm
+
+      - name: 安装依赖
+        run: npm ci
+
+      - name: Mock 数据与生成器一致
+        run: |
+          node mock/generate.js
+          git diff --exit-code -- miniprogram/mock-data admin/data || (echo "::error::Mock 数据与 mock/generate.js 不一致，请本地执行 npm run mock 后提交" && exit 1)
+
+      - name: 代码规范
+        run: npm run lint
+
+      - name: 单元 / 契约 / 组件测试
+        run: npx jest --selectProjects unit contract component
+
+      - name: 代码包体积预算
+        run: npm run size

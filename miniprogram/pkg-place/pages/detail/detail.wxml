@@ -1,0 +1,83 @@
+<view class="page detail">
+  <state-view status="{{placeStatus}}" error-msg="{{placeError}}" bind:retry="load">
+    <swiper wx:if="{{place.images.length}}" class="gallery" indicator-dots indicator-active-color="#fff">
+      <swiper-item wx:for="{{place.images}}" wx:key="index">
+        <cover image="{{item}}" text="{{place.categoryName}} · 图片 {{index + 1}}" color="{{place.categoryColor}}" />
+      </swiper-item>
+    </swiper>
+    <view wx:else class="gallery"><cover text="暂无图片（边界样本）" color="#c7d3cc" /></view>
+
+    <view class="card head">
+      <view class="name">{{place.name}}</view>
+      <view class="row wrap head-line">
+        <text class="tag tag--gray">{{place.categoryName}}</text>
+        <text wx:if="{{place.ratingCount}}" class="rating">★ {{place.rating}}（{{place.ratingCount}} 条评价）</text>
+        <text wx:else class="muted">暂无评价</text>
+      </view>
+      <view class="muted head-line">
+        <text class="{{place.openStatus.open ? 'open' : ''}}">{{place.openStatus.label}}</text>
+        <text wx:if="{{place.distanceText}}"> · 距你 {{place.distanceText}}</text>
+        <text> · {{place.checkinCount}} 人打卡</text>
+      </view>
+      <view class="tags"><text wx:for="{{place.tags}}" wx:key="*this" class="tag">{{item}}</text></view>
+    </view>
+
+    <view class="section card">
+      <view class="row-between">
+        <text class="section-title">准入标签</text>
+        <access-tag level="{{place.accessLevel}}" />
+      </view>
+      <view class="rules">
+        <view wx:for="{{rules}}" wx:key="k" class="rule"><text class="muted">{{item.k}}</text><text>{{item.v}}</text></view>
+      </view>
+
+      <view wx:if="{{pets.length}}" class="pets">
+        <text class="muted">用我的宠物匹配：</text>
+        <view wx:for="{{pets}}" wx:key="_id" class="chip {{petIndex === index ? 'chip--on' : ''}}" data-index="{{index}}" bindtap="onPet">{{item.name}}</view>
+      </view>
+      <view class="verdict verdict--{{match.verdict}}">
+        <view class="bold">{{match.title}}</view>
+        <view wx:for="{{match.reasons}}" wx:key="*this" class="verdict-line">· {{item}}</view>
+        <view wx:for="{{match.tips}}" wx:key="*this" class="verdict-line verdict-tip">· {{item}}</view>
+      </view>
+    </view>
+
+    <view class="section card">
+      <view class="section-title">服务设施</view>
+      <view class="facilities">
+        <view wx:for="{{place.facilities}}" wx:key="type" class="facility facility--{{item.status}}">
+          <text>{{item.name}}</text>
+          <text class="facility-status">{{item.statusText}}</text>
+        </view>
+      </view>
+    </view>
+
+    <view wx:if="{{place.packages.length}}" class="section card">
+      <view class="section-title">可预订</view>
+      <view wx:for="{{place.packages}}" wx:key="id" class="pkg">
+        <view class="flex-1">
+          <view>{{item.name}}</view>
+          <view class="muted">{{item.slots.length}} 个时段 · 余 {{item.stock}}</view>
+        </view>
+        <text class="price">{{item.priceText}}</text>
+        <view class="btn btn--small btn--accent pkg-btn" bindtap="book">预订</view>
+      </view>
+    </view>
+
+    <view class="section card">
+      <view class="section-title">基本信息</view>
+      <view class="info"><text class="muted">营业时间</text><text>{{place.openHoursText}}</text></view>
+      <view class="info"><text class="muted">地址</text><text>{{place.address}}</text></view>
+      <view class="info"><text class="muted">简介</text><text>{{place.intro}}</text></view>
+      <view class="info link" bindtap="openPhotos"><text class="muted">实拍图片墙</text><text>查看 ›</text></view>
+    </view>
+
+    <view class="bar">
+      <view class="bar-btn" bindtap="favorite">{{place.favorited ? '已收藏' : '收藏'}}</view>
+      <view class="bar-btn" bindtap="call">电话</view>
+      <view class="btn bar-main" bindtap="navigate">一键导航</view>
+    </view>
+  </state-view>
+  <demo-badge />
+  <privacy-popup />
+</view>

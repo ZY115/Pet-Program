@@ -1,0 +1,6 @@
+.gallery { height: 640rpx; }
+.title { font-size: 34rpx; }
+.content { margin: 16rpx 0; font-size: 28rpx; line-height: 1.7; color: #1f2a24; }
+.topics { margin-bottom: 12rpx; }
+.cm { padding: 12rpx 0; font-size: 26rpx; border-bottom: 1rpx solid #f1f4f2; }
+.cm:last-child { border-bottom: 0; }

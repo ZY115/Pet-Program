@@ -1,0 +1,44 @@
+<view class="page page--tab">
+  <scroll-view scroll-x class="chips" enhanced show-scrollbar="{{false}}">
+    <view wx:for="{{topics}}" wx:key="name" class="chip {{topic === item.name ? 'chip--on' : ''}}" data-name="{{item.name}}" bindtap="onTopic">{{item.label}}</view>
+  </scroll-view>
+
+  <state-view status="{{status}}" error-msg="{{errorMsg}}" empty-text="还没有人发布笔记" empty-desc="来发第一条携宠动态吧" bind:retry="reload">
+    <view class="fall">
+      <view class="col">
+        <view wx:for="{{left}}" wx:key="_id" class="note" data-id="{{item._id}}" bindtap="openNote">
+          <view class="note-cover">
+            <cover image="{{item.cover}}" ratio text="{{item.isVideo ? '视频占位' : '图片占位'}}" radius="16rpx 16rpx 0 0" />
+            <text wx:if="{{item.badge}}" class="note-badge">{{item.badge}}</text>
+          </view>
+          <view class="note-body">
+            <view class="note-title ellipsis-2">{{item.title}}</view>
+            <view class="note-meta">
+              <text class="ellipsis flex-1">{{item.author.nickname}}</text>
+              <text>♥ {{item.likeText}}</text>
+            </view>
+          </view>
+        </view>
+      </view>
+      <view class="col">
+        <view wx:for="{{right}}" wx:key="_id" class="note" data-id="{{item._id}}" bindtap="openNote">
+          <view class="note-cover">
+            <cover image="{{item.cover}}" ratio text="{{item.isVideo ? '视频占位' : '图片占位'}}" radius="16rpx 16rpx 0 0" />
+            <text wx:if="{{item.badge}}" class="note-badge">{{item.badge}}</text>
+          </view>
+          <view class="note-body">
+            <view class="note-title ellipsis-2">{{item.title}}</view>
+            <view class="note-meta">
+              <text class="ellipsis flex-1">{{item.author.nickname}}</text>
+              <text>♥ {{item.likeText}}</text>
+            </view>
+          </view>
+        </view>
+      </view>
+    </view>
+    <view class="more muted">{{loadingMore ? '加载中…' : hasMore ? '上拉加载更多' : '没有更多了'}}</view>
+  </state-view>
+
+  <view class="fab" bindtap="publish">＋</view>
+  <demo-badge />
+</view>

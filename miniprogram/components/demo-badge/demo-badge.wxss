@@ -1,0 +1,6 @@
+.badge {
+  position: fixed; left: 0; top: 50%; z-index: 90; transform: translateY(-50%);
+  width: 28rpx; padding: 10rpx 4rpx; border-radius: 0 12rpx 12rpx 0;
+  background: rgba(255, 138, 61, 0.85); color: #fff; font-size: 20rpx; line-height: 1.15;
+  text-align: center; word-break: break-all; pointer-events: none;
+}

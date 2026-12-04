@@ -1,0 +1,28 @@
+/* 设计令牌：主色自然绿 #2E8B63，点缀暖橙 #FF8A3D（建设方案"视觉与交互规范"） */
+page {
+  --c-primary: #2e8b63;
+  --c-primary-light: #e6f3ec;
+  --c-primary-dark: #1f6b4a;
+  --c-accent: #ff8a3d;
+  --c-accent-light: #fff1e6;
+  --c-text: #1f2a24;
+  --c-text-2: #5b6b62;
+  --c-text-3: #8a9690;
+  --c-border: #e5ebe8;
+  --c-bg: #f5f7f6;
+  --c-card: #ffffff;
+  --c-ok: #2e8b63;
+  --c-warn: #c98a12;
+  --c-warn-bg: #fdf4e1;
+  --c-danger: #e5484d;
+  --c-danger-bg: #fdecec;
+  --radius-s: 8rpx;
+  --radius-m: 16rpx;
+  --radius-l: 24rpx;
+  --font-xs: 22rpx;
+  --font-s: 24rpx;
+  --font-m: 28rpx;
+  --font-l: 32rpx;
+  --font-xl: 40rpx;
+  --tabbar-h: 110rpx;
+}

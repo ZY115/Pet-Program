@@ -1,0 +1,18 @@
+<view class="page">
+  <scroll-view scroll-x class="chips" enhanced show-scrollbar="{{false}}">
+    <view wx:for="{{kinds}}" wx:key="kind" class="chip {{kind === item.kind ? 'chip--on' : ''}}" data-kind="{{item.kind}}" bindtap="onKind">{{item.label}}</view>
+  </scroll-view>
+  <scroll-view wx:if="{{kind === 'wiki'}}" scroll-x class="chips stage-row" enhanced show-scrollbar="{{false}}">
+    <view wx:for="{{stages}}" wx:key="value" class="chip {{stage === item.value ? 'chip--on' : ''}}" data-value="{{item.value}}" bindtap="onStage">{{item.label}}</view>
+  </scroll-view>
+  <dev-placeholder title="百科 / 政策（简版）" desc="分类与按犬龄分级筛选已接通。文章详情、搜索、按犬型筛选与「蓉城犬管」入口在 M1 完成。所有正文均为占位文本。" />
+  <state-view status="{{articlesStatus}}" error-msg="{{articlesError}}" empty-text="暂无内容" bind:retry="load">
+    <view class="section">
+      <view wx:for="{{articles.list}}" wx:key="_id" class="card" data-id="{{item._id}}" bindtap="openArticle">
+        <view class="bold">{{item.title}}</view>
+        <view class="muted">{{item.topic || '综合'}} · 阅读 {{item.readCount}}<text wx:if="{{item.externalLink}}" class="ext"> · 外部入口</text></view>
+      </view>
+    </view>
+  </state-view>
+  <demo-badge />
+</view>

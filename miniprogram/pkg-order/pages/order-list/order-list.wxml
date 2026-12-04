@@ -1,0 +1,22 @@
+<view class="page">
+  <scroll-view scroll-x class="chips" enhanced show-scrollbar="{{false}}">
+    <view wx:for="{{tabs}}" wx:key="status" class="chip {{status === item.status ? 'chip--on' : ''}}" data-status="{{item.status}}" bindtap="onTab">{{item.label}}</view>
+  </scroll-view>
+  <dev-placeholder title="订单列表（简版）" desc="已接通数据与状态机（含待支付超时自动取消）。订单详情、核销码、取消与退款申请、模拟支付在 M1 完成。" />
+  <state-view status="{{ordersStatus}}" error-msg="{{ordersError}}" empty-text="暂无订单" bind:retry="load">
+    <view class="section">
+      <view wx:for="{{orders.list}}" wx:key="_id" class="card">
+        <view class="row-between">
+          <text class="bold ellipsis flex-1">{{item.title}}</text>
+          <text class="tag {{item.status === 'pending_pay' ? 'tag--accent' : 'tag--gray'}}">{{item.statusText}}</text>
+        </view>
+        <view class="muted">{{item.packageName}} × {{item.quantity}} · {{item.slot}}</view>
+        <view class="row-between">
+          <text class="muted">{{item.timeText}}</text>
+          <text class="price">{{item.payText}}</text>
+        </view>
+      </view>
+    </view>
+  </state-view>
+  <demo-badge />
+</view>

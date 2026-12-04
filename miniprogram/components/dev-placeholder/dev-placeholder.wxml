@@ -1,0 +1,5 @@
+<view class="dp">
+  <view class="dp-tag">{{milestone}} 实现</view>
+  <view class="dp-title">{{title}}</view>
+  <view wx:if="{{desc}}" class="dp-desc">{{desc}}</view>
+</view>

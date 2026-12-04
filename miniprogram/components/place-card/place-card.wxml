@@ -1,0 +1,19 @@
+<view wx:if="{{place}}" class="pc" bindtap="onTap">
+  <view class="pc-thumb">
+    <cover image="{{place.cover}}" text="{{place.categoryName}}" color="{{place.categoryColor}}" radius="16rpx" />
+  </view>
+  <view class="pc-body">
+    <view class="pc-name ellipsis">{{place.name}}</view>
+    <view class="pc-line">
+      <view class="pc-at"><access-tag level="{{place.accessLevel}}" /></view>
+      <text class="tag tag--gray">{{place.categoryName}}</text>
+      <text wx:if="{{place.rating}}" class="pc-rating">★ {{place.rating}}</text>
+      <text wx:else class="muted">暂无评分</text>
+    </view>
+    <view class="pc-line muted">
+      <text class="{{place.openStatus.open ? 'pc-open' : ''}}">{{place.openStatus.label}}</text>
+      <text wx:if="{{place.distanceText}}"> · {{place.distanceText}}</text>
+      <text wx:if="{{priceText}}" class="price pc-price">{{priceText}}</text>
+    </view>
+  </view>
+</view>

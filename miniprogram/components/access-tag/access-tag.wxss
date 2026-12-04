@@ -1,0 +1,5 @@
+.at { display: inline-block; padding: 2rpx 12rpx; border-radius: 8rpx; font-size: 22rpx; line-height: 1.6; }
+.at--ok { background: #e6f3ec; color: #1f6b4a; }
+.at--warn { background: #fdf4e1; color: #c98a12; }
+.at--danger { background: #fdecec; color: #e5484d; }
+.at--gray { background: #eef1ef; color: #5b6b62; }

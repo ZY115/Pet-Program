@@ -1,0 +1,25 @@
+<view class="page">
+  <state-view status="{{noteStatus}}" error-msg="{{noteError}}" bind:retry="load">
+    <swiper wx:if="{{note.images.length}}" class="gallery" indicator-dots>
+      <swiper-item wx:for="{{note.images}}" wx:key="index"><cover image="{{item}}" text="图片 {{index + 1}}/{{note.images.length}}" /></swiper-item>
+    </swiper>
+    <view wx:elif="{{note.video}}" class="gallery"><cover image="{{note.video.cover}}" text="视频占位 · {{note.video.durationSec}} 秒" /></view>
+    <view class="section card">
+      <view class="bold title">{{note.title}}</view>
+      <view class="content">{{note.content}}</view>
+      <view class="topics"><text wx:for="{{note.topics}}" wx:key="*this" class="tag">{{item}}</text></view>
+      <view class="muted">{{note.author.nickname}} · {{note.timeText}}<text wx:if="{{note.place}}"> · {{note.place.name}}</text></view>
+      <view class="muted">♥ {{note.likeCount}} · 评论 {{note.commentCount}} · 收藏 {{note.favoriteCount}}</view>
+    </view>
+    <dev-placeholder title="互动功能" desc="点赞、评论、收藏、关注、举报在 M1 完成；评论列表已接通数据。" />
+    <view class="section card">
+      <view class="section-title">评论</view>
+      <view wx:if="{{!note.comments.length}}" class="muted">还没有评论</view>
+      <view wx:for="{{note.comments}}" wx:key="_id" class="cm">
+        <text class="bold">{{item.author.nickname}}：</text>{{item.content}}
+        <text class="muted"> {{item.timeText}}</text>
+      </view>
+    </view>
+  </state-view>
+  <demo-badge />
+</view>

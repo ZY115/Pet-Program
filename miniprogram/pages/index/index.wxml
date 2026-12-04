@@ -1,0 +1,75 @@
+<view class="page page--tab">
+  <view class="hero">
+    <view class="hero-ip">IP 形象占位</view>
+    <view class="hero-text">
+      <view class="hero-title">崃撒欢 · 携宠游邛崃</view>
+      <view class="hero-sub">种草 → 规划 → 出行 → 游玩 → 分享</view>
+    </view>
+  </view>
+
+  <view wx:if="{{loc}}" class="loc">
+    <text class="loc-dot"></text>
+    <text>{{loc.name}}</text>
+    <text wx:if="{{loc.source === 'preset'}}" class="muted">（模拟定位）</text>
+  </view>
+  <view wx:if="{{loc && !loc.ok}}" class="banner-warn">定位失败（{{loc.reason}}），已按邛崃城区展示</view>
+
+  <view class="entries">
+    <view wx:for="{{entries}}" wx:key="key" class="entry" data-key="{{item.key}}" bindtap="onEntry">
+      <view class="entry-icon" style="background: {{item.color}}">{{item.short}}</view>
+      <text class="entry-name">{{item.name}}</text>
+    </view>
+  </view>
+
+  <state-view status="{{overviewStatus}}" error-msg="{{overviewError}}" empty-text="暂时没有推荐内容" bind:retry="load">
+    <view wx:if="{{overview.challenge}}" class="section">
+      <view class="challenge" bindtap="openActivity">
+        <view class="bold">{{overview.challenge.title}}</view>
+        <view class="muted">{{overview.challenge.participants}} 人参与 · {{overview.challenge.reward}}</view>
+      </view>
+    </view>
+
+    <view class="section">
+      <view class="section-head">
+        <text class="section-title">推荐路线</text>
+        <text class="section-more" bindtap="onEntry" data-key="route">全部 ›</text>
+      </view>
+      <scroll-view scroll-x class="route-scroll" enhanced show-scrollbar="{{false}}">
+        <view wx:for="{{overview.routes}}" wx:key="_id" class="route-card" data-id="{{item._id}}" bindtap="openRoute">
+          <view class="route-cover"><cover image="{{item.cover}}" text="{{item.themeName}}" radius="16rpx 16rpx 0 0" /></view>
+          <view class="route-body">
+            <view class="bold ellipsis">{{item.title}}</view>
+            <view class="muted">{{item.distanceKm}}km · {{item.difficultyText}} · {{item.costText}}</view>
+          </view>
+        </view>
+      </scroll-view>
+    </view>
+
+    <view class="section">
+      <view class="section-head">
+        <text class="section-title">近期活动</text>
+        <text class="section-more" bindtap="onEntry" data-key="activity">全部 ›</text>
+      </view>
+      <view wx:for="{{overview.activities}}" wx:key="_id" class="card act" bindtap="openActivity">
+        <view class="row-between">
+          <text class="bold ellipsis flex-1">{{item.title}}</text>
+          <text class="tag {{item.status === 'full' ? 'tag--gray' : 'tag--accent'}}">{{item.statusText}}</text>
+        </view>
+        <view class="muted">{{item.timeText}} · 剩余 {{item.remaining}} 名额 · {{item.priceText}}</view>
+      </view>
+    </view>
+
+    <view class="section">
+      <view class="section-head">
+        <text class="section-title">附近宠物友好场所</text>
+        <text class="section-more" bindtap="onEntry" data-key="map">地图 ›</text>
+      </view>
+      <view wx:for="{{overview.nearby}}" wx:key="_id" class="nearby-item">
+        <place-card place="{{item}}" />
+      </view>
+    </view>
+  </state-view>
+
+  <demo-badge />
+  <privacy-popup />
+</view>

@@ -1,0 +1,57 @@
+{
+  "pages": [
+    "pages/index/index",
+    "pages/map/map",
+    "pages/route/route",
+    "pages/community/community",
+    "pages/mine/mine",
+    "pages/debug/debug"
+  ],
+  "subPackages": [
+    { "root": "pkg-place", "name": "place", "pages": ["pages/detail/detail"] },
+    { "root": "pkg-trip", "name": "trip", "pages": ["pages/route-detail/route-detail"] },
+    { "root": "pkg-order", "name": "order", "pages": ["pages/order-list/order-list"] },
+    { "root": "pkg-community", "name": "community", "pages": ["pages/note-detail/note-detail"] },
+    { "root": "pkg-service", "name": "service", "pages": ["pages/wiki/wiki"] }
+  ],
+  "preloadRule": {
+    "pages/index/index": { "network": "all", "packages": ["place", "trip"] },
+    "pages/map/map": { "network": "all", "packages": ["place"] }
+  },
+  "window": {
+    "navigationBarBackgroundColor": "#2E8B63",
+    "navigationBarTextStyle": "white",
+    "navigationBarTitleText": "崃撒欢",
+    "backgroundColor": "#F5F7F6",
+    "backgroundTextStyle": "dark"
+  },
+  "tabBar": {
+    "custom": true,
+    "color": "#8A9690",
+    "selectedColor": "#2E8B63",
+    "backgroundColor": "#FFFFFF",
+    "list": [
+      { "pagePath": "pages/index/index", "text": "首页" },
+      { "pagePath": "pages/map/map", "text": "地图" },
+      { "pagePath": "pages/route/route", "text": "路线" },
+      { "pagePath": "pages/community/community", "text": "宠友圈" },
+      { "pagePath": "pages/mine/mine", "text": "我的" }
+    ]
+  },
+  "usingComponents": {
+    "state-view": "/components/state-view/state-view",
+    "demo-badge": "/components/demo-badge/demo-badge",
+    "privacy-popup": "/components/privacy-popup/privacy-popup",
+    "access-tag": "/components/access-tag/access-tag",
+    "cover": "/components/cover/cover",
+    "place-card": "/components/place-card/place-card",
+    "dev-placeholder": "/components/dev-placeholder/dev-placeholder"
+  },
+  "requiredPrivateInfos": ["getLocation"],
+  "permission": {
+    "scope.userLocation": { "desc": "用于展示附近的宠物友好场所与距离" }
+  },
+  "lazyCodeLoading": "requiredComponents",
+  "style": "v2",
+  "sitemapLocation": "sitemap.json"
+}

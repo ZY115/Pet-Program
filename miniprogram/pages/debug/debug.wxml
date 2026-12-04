@@ -1,0 +1,63 @@
+<view wx:if="{{!enabled}}" class="page"><view class="dev-note">正式版不提供演示控制台。</view></view>
+<view wx:else class="page">
+  <view class="tip">修改后点底部「应用并重启」生效。所有设置只保存在本机。</view>
+
+  <view wx:for="{{groups}}" wx:for-item="group" wx:key="key" class="section card">
+    <view class="group-title">{{group.title}}</view>
+    <view class="opts">
+      <view
+        wx:for="{{group.options}}"
+        wx:key="value"
+        class="chip {{state[group.key] === item.value ? 'chip--on' : ''}}"
+        data-key="{{group.key}}"
+        data-value="{{item.value}}"
+        bindtap="onOption"
+      >{{item.label}}</view>
+    </view>
+  </view>
+
+  <view class="section card">
+    <view class="group-title">按业务域注入故障</view>
+    <view wx:for="{{faultRows}}" wx:key="domain" class="kv">
+      <text>{{item.domain}}</text>
+      <picker range="{{faultRange}}" range-key="label" value="{{item.index}}" data-domain="{{item.domain}}" bindchange="onFault">
+        <text class="{{item.index ? 'warn' : 'muted'}}">{{item.label}} ›</text>
+      </picker>
+    </view>
+  </view>
+
+  <view class="section card">
+    <view class="row-between">
+      <text class="group-title">时间穿越</text>
+      <switch checked="{{fixed}}" color="#2E8B63" bindchange="toggleFixed" />
+    </view>
+    <view class="kv">
+      <text>日期</text>
+      <picker mode="date" value="{{fixedDate}}" bindchange="onDate"><text class="text-2">{{fixedDate}} ›</text></picker>
+    </view>
+    <view class="kv">
+      <text>时间（北京时间）</text>
+      <picker mode="time" value="{{fixedTime}}" bindchange="onTime"><text class="text-2">{{fixedTime}} ›</text></picker>
+    </view>
+    <view class="btn btn--ghost btn--small anchor-btn" bindtap="fixToAnchor">数据与时钟都固定到锚点日 10:00（E2E 基准）</view>
+  </view>
+
+  <view class="section card">
+    <view class="row-between">
+      <text class="group-title">构建与环境</text>
+      <text class="link" bindtap="copyInfo">复制（提缺陷时粘贴）</text>
+    </view>
+    <view wx:for="{{info}}" wx:key="k" class="kv">
+      <text class="muted">{{item.k}}</text>
+      <text>{{item.v}}</text>
+    </view>
+  </view>
+
+  <view class="section actions">
+    <view class="btn btn--ghost" bindtap="resetSettings">恢复默认设置</view>
+    <view class="btn btn--ghost danger" bindtap="resetData">重置 Mock 数据</view>
+  </view>
+  <view class="section">
+    <view class="btn {{dirty ? 'btn--accent' : ''}}" bindtap="relaunch">应用并重启</view>
+  </view>
+</view>

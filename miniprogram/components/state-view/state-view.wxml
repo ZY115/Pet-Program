@@ -1,0 +1,24 @@
+<view wx:if="{{status === 'loading'}}" class="sv-skeleton">
+  <view wx:for="{{rows}}" wx:key="*this" class="sv-row">
+    <view class="sv-thumb"></view>
+    <view class="sv-lines">
+      <view class="sv-line"></view>
+      <view class="sv-line sv-line--short"></view>
+    </view>
+  </view>
+</view>
+<view wx:elif="{{status === 'error'}}" class="sv-box">
+  <view class="sv-icon sv-icon--error">!</view>
+  <view class="sv-title">加载失败</view>
+  <view class="sv-desc">{{errorMsg || '网络开小差了，请稍后重试'}}</view>
+  <view class="sv-btn" bindtap="onRetry">重新加载</view>
+</view>
+<view wx:elif="{{status === 'empty'}}" class="sv-box">
+  <view class="sv-icon">汪</view>
+  <view class="sv-title">{{emptyText}}</view>
+  <view wx:if="{{emptyDesc}}" class="sv-desc">{{emptyDesc}}</view>
+  <slot name="empty-action"></slot>
+</view>
+<view hidden="{{status !== 'ok'}}">
+  <slot></slot>
+</view>

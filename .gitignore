@@ -1,0 +1,17 @@
+node_modules/
+coverage/
+dist/
+.DS_Store
+# 小程序代码上传密钥：只放在本机 keys/ 目录，绝不提交
+keys/*
+!keys/README.md
+*.key
+# 开发者工具的个人配置
+project.private.config.json
+# 由 postinstall 从 node_modules 复制
+admin/vendor/
+tests/e2e/__screenshots__/
+# 商务文件（含报价与付款条款），不进代码仓库
+*报价表*.xlsx
+*建设方案*.docx
+.claude/settings.local.json

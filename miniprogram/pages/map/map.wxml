@@ -1,0 +1,42 @@
+<view class="map-page">
+  <map
+    id="map"
+    class="map"
+    latitude="{{center.lat}}"
+    longitude="{{center.lng}}"
+    scale="{{scale}}"
+    markers="{{markers}}"
+    show-location="{{showRealLocation}}"
+    bindmarkertap="onMarkerTap"
+    bindtap="onMapTap"
+  ></map>
+
+  <view class="top">
+    <view class="search" bindtap="openSearch">搜索场所、地址、标签</view>
+    <scroll-view scroll-x class="chips" enhanced show-scrollbar="{{false}}">
+      <view wx:for="{{categories}}" wx:key="key" class="chip {{category === item.key ? 'chip--on' : ''}}" data-key="{{item.key}}" bindtap="onCategory">
+        {{item.name}}<text wx:if="{{item.count >= 0}}"> {{item.count}}</text>
+      </view>
+    </scroll-view>
+    <view class="toolbar">
+      <view class="chip {{onlyAllowed ? 'chip--on' : ''}}" bindtap="toggleAllowed">只看完全可携宠</view>
+      <text class="muted">{{status === 'loading' ? '加载中…' : '共 ' + count + ' 个点位'}}</text>
+    </view>
+    <view wx:if="{{loc && !loc.ok}}" class="banner-warn">定位失败（{{loc.reason}}），已显示邛崃城区</view>
+    <view wx:if="{{status === 'error'}}" class="banner-warn" bindtap="loadMarkers">点位加载失败：{{errorMsg}}，点此重试</view>
+    <view wx:if="{{status === 'empty'}}" class="banner-warn">当前筛选条件下没有点位</view>
+  </view>
+
+  <view class="fab {{selected ? 'fab--up' : ''}}" bindtap="locate">定位</view>
+
+  <view wx:if="{{selected}}" class="sheet">
+    <place-card place="{{selected}}" />
+    <view class="sheet-actions">
+      <view class="btn btn--ghost btn--small" bindtap="openDetail">查看详情</view>
+      <view class="btn btn--small" bindtap="navigate">一键导航</view>
+    </view>
+  </view>
+
+  <demo-badge />
+  <privacy-popup />
+</view>

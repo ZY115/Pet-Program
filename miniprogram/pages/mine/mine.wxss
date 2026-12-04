@@ -1,0 +1,20 @@
+.header { display: flex; align-items: center; padding: 40rpx 32rpx 80rpx; background: linear-gradient(135deg, #2e8b63, #5bb26f); color: #fff; }
+.avatar { width: 112rpx; height: 112rpx; line-height: 112rpx; text-align: center; border-radius: 50%; background: rgba(255, 255, 255, 0.25); font-size: 44rpx; font-weight: 600; margin-right: 24rpx; }
+.nick { font-size: 36rpx; font-weight: 600; }
+.sub { margin-top: 8rpx; font-size: 24rpx; opacity: 0.9; }
+.lv { padding: 0 12rpx; margin-right: 16rpx; border-radius: 8rpx; background: rgba(255, 255, 255, 0.25); }
+.stats { display: flex; margin: -56rpx 24rpx 0; }
+.stat { flex: 1; text-align: center; }
+.stat-num { font-size: 36rpx; font-weight: 600; }
+.shortcuts { display: flex; margin-top: 16rpx; }
+.shortcut { flex: 1; text-align: center; }
+.shortcut-num { font-size: 34rpx; font-weight: 600; color: #2e8b63; }
+.menu { padding-top: 0; padding-bottom: 0; }
+.menu-item { display: flex; justify-content: space-between; align-items: center; padding: 28rpx 0; border-bottom: 1rpx solid #eef1ef; font-size: 28rpx; }
+.menu-item:last-child { border-bottom: 0; }
+.menu-value { color: #8a9690; font-size: 26rpx; }
+.menu-value--hot { color: #ff8a3d; }
+/* style v2 的 button 自带 184px 定宽、居中、加粗，需用 !important 覆盖 */
+.menu-btn { width: 100% !important; margin: 0 !important; padding-left: 0 !important; padding-right: 0 !important; background: transparent !important; line-height: 1.5; text-align: left; border-radius: 0; color: #1f2a24 !important; font-size: 28rpx !important; font-weight: normal !important; }
+.menu-btn::after { border: 0; }
+.version { margin-top: 40rpx; text-align: center; font-size: 22rpx; color: #b3bdb8; line-height: 1.8; }

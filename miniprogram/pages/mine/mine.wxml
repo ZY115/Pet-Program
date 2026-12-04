@@ -1,0 +1,52 @@
+<view class="page page--tab">
+  <state-view status="{{meStatus}}" error-msg="{{meError}}" bind:retry="load">
+    <view class="header">
+      <view class="avatar">{{me.user.initial}}</view>
+      <view class="flex-1">
+        <view class="nick">{{me.user.nickname}}</view>
+        <view class="sub">
+          <text class="lv">Lv.{{me.user.level}}</text>
+          <text>积分 {{me.user.points}}</text>
+        </view>
+      </view>
+    </view>
+
+    <view class="stats card">
+      <view class="stat"><view class="stat-num">{{me.stats.petCount}}</view><view class="muted">宠物</view></view>
+      <view class="stat"><view class="stat-num">{{me.stats.noteCount}}</view><view class="muted">笔记</view></view>
+      <view class="stat"><view class="stat-num">{{me.stats.followingCount}}</view><view class="muted">关注</view></view>
+      <view class="stat"><view class="stat-num">{{me.stats.followerCount}}</view><view class="muted">粉丝</view></view>
+    </view>
+
+    <view class="section card">
+      <view class="row-between">
+        <text class="bold">我的订单</text>
+      </view>
+      <view class="shortcuts">
+        <view wx:for="{{shortcuts}}" wx:key="status" class="shortcut" data-status="{{item.status}}" bindtap="openOrders">
+          <view class="shortcut-num">{{item.status === 'all' ? '›' : me.shortcutCounts[index]}}</view>
+          <view class="muted">{{item.label}}</view>
+        </view>
+      </view>
+    </view>
+
+    <view class="section card menu">
+      <view wx:for="{{menus}}" wx:key="key" class="menu-item" data-key="{{item.key}}" bindtap="onMenu">
+        <text>{{item.label}}</text>
+        <text class="menu-value {{item.hot ? 'menu-value--hot' : ''}}">{{item.value}} ›</text>
+      </view>
+      <button class="menu-item menu-btn" open-type="feedback">
+        <text>意见反馈</text>
+        <text class="menu-value">›</text>
+      </button>
+    </view>
+  </state-view>
+
+  <view class="version" bindtap="onVersionTap">
+    <view>{{versionText}}</view>
+    <view wx:if="{{personaLabel}}">演示身份：{{personaLabel}}</view>
+  </view>
+
+  <demo-badge />
+  <privacy-popup />
+</view>

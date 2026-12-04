@@ -1,0 +1,18 @@
+.map-page { position: relative; height: 100vh; overflow: hidden; }
+.map { width: 100%; height: 100%; }
+.top { position: absolute; top: 0; left: 0; right: 0; z-index: 10; }
+.search { margin: 16rpx 24rpx 0; padding: 18rpx 28rpx; border-radius: 999rpx; background: #fff; color: #8a9690; font-size: 26rpx; box-shadow: 0 4rpx 16rpx rgba(0, 0, 0, 0.08); }
+.toolbar { display: flex; align-items: center; padding: 0 24rpx; }
+.toolbar .muted { padding: 6rpx 16rpx; border-radius: 999rpx; background: rgba(255, 255, 255, 0.92); }
+.fab {
+  position: absolute; right: 24rpx; bottom: calc(150rpx + env(safe-area-inset-bottom)); z-index: 10;
+  width: 88rpx; height: 88rpx; line-height: 88rpx; text-align: center; border-radius: 50%;
+  background: #fff; color: #2e8b63; font-size: 24rpx; box-shadow: 0 4rpx 16rpx rgba(0, 0, 0, 0.12);
+}
+.fab--up { bottom: calc(470rpx + env(safe-area-inset-bottom)); }
+.sheet {
+  position: absolute; left: 24rpx; right: 24rpx; bottom: calc(134rpx + env(safe-area-inset-bottom)); z-index: 20;
+  padding: 16rpx; border-radius: 24rpx; background: #fff; box-shadow: 0 8rpx 32rpx rgba(0, 0, 0, 0.12);
+}
+.sheet-actions { display: flex; justify-content: flex-end; padding: 8rpx 8rpx 0; }
+.sheet-actions .btn { margin-left: 16rpx; }

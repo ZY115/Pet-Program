@@ -1,0 +1,14 @@
+<view wx:if="{{show}}" class="mask">
+  <view class="panel">
+    <view class="title">隐私保护提示</view>
+    <view class="desc">
+      在使用定位、选择图片等功能前，请阅读并同意
+      <text class="link" bindtap="openContract">{{contractName}}</text>。
+      我们仅在你使用相关功能时按需获取信息。
+    </view>
+    <view class="actions">
+      <button class="btn-plain" bindtap="onDisagree">不同意</button>
+      <button id="privacy-agree" class="btn-agree" open-type="agreePrivacyAuthorization" bindagreeprivacyauthorization="onAgree">同意并继续</button>
+    </view>
+  </view>
+</view>

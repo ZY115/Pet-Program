@@ -1,0 +1,6 @@
+<view class="tabbar">
+  <view wx:for="{{list}}" wx:key="path" class="tab {{selected === index ? 'tab--on' : ''}}" data-index="{{index}}" bindtap="onTap">
+    <image class="tab-icon" src="/assets/tab/{{item.icon}}{{selected === index ? '-on' : ''}}.svg" />
+    <text class="tab-text">{{item.text}}</text>
+  </view>
+</view>

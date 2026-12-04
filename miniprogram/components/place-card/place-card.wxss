@@ -1,0 +1,9 @@
+.pc { display: flex; padding: 20rpx; background: #fff; border-radius: 24rpx; }
+.pc-thumb { width: 168rpx; height: 132rpx; flex-shrink: 0; }
+.pc-body { flex: 1; min-width: 0; margin-left: 20rpx; display: flex; flex-direction: column; justify-content: space-between; }
+.pc-name { font-size: 30rpx; font-weight: 600; }
+.pc-line { display: flex; align-items: center; flex-wrap: nowrap; font-size: 24rpx; }
+.pc-at { margin-right: 8rpx; }
+.pc-rating { color: #ff8a3d; font-size: 24rpx; }
+.pc-open { color: #2e8b63; }
+.pc-price { margin-left: auto; }
