@@ -1,6 +1,6 @@
 const api = require('../../services/index')
 const { syncTabBar } = require('../../utils/tabbar')
-const { comingSoon } = require('../../utils/loader')
+const bus = require('../../utils/bus')
 const { count } = require('../../utils/format')
 
 const PAGE_SIZE = 10
@@ -18,6 +18,9 @@ Page({
   },
 
   onLoad() {
+    this.offPublished = bus.on('note:published', () => {
+      this.needReload = true
+    })
     api.community
       .topics()
       .then((topics) => this.setData({ topics: [{ name: 'all', label: '推荐' }].concat(topics.slice(0, 8).map((t) => ({ name: t.name, label: t.name }))) }))
@@ -27,6 +30,14 @@ Page({
 
   onShow() {
     syncTabBar(this, 3)
+    if (this.needReload) {
+      this.needReload = false
+      this.reload()
+    }
+  },
+
+  onUnload() {
+    if (this.offPublished) this.offPublished()
   },
 
   async onPullDownRefresh() {
@@ -94,6 +105,6 @@ Page({
   },
 
   publish() {
-    comingSoon('发布笔记')
+    wx.navigateTo({ url: '/pkg-community/pages/publish/publish' })
   }
 })

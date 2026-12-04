@@ -1,7 +1,7 @@
 // 自动生成，请勿手改。修改 mock/generate.js 后执行 npm run mock
 module.exports = [
   {"_id":"u_0001","nickname":"撒欢老用户·豆豆家","role":"user","persona":"veteran","level":4,"avatar":"","gender":"u","ageGroup":"25-34","town":"文君街道","points":1220,"growth":2680,"status":"active","createdAt":1786896000000},
-  {"_id":"u_new","nickname":"新用户","role":"user","persona":"new","level":1,"avatar":"","gender":"u","ageGroup":"25-34","town":"文君街道","points":0,"growth":0,"status":"active","createdAt":1797296400000},
+  {"_id":"u_new","nickname":"新用户","role":"user","persona":"new","level":1,"avatar":"","gender":"u","ageGroup":"25-34","town":"文君街道","points":0,"growth":0,"status":"active","createdAt":1797210000000},
   {"_id":"u_verifier","nickname":"森犬乐园·核销员","role":"verifier","persona":"verifier","level":1,"avatar":"","gender":"u","ageGroup":"25-34","town":"文君街道","points":0,"growth":0,"status":"active","createdAt":1786896000000},
   {"_id":"u_reviewer","nickname":"活动审核员","role":"reviewer","persona":"reviewer","level":1,"avatar":"","gender":"u","ageGroup":"25-34","town":"文君街道","points":0,"growth":0,"status":"active","createdAt":1786896000000},
   {"_id":"u_0002","nickname":"文君少年","role":"user","persona":null,"level":4,"avatar":"","gender":"f","ageGroup":"45-54","town":"夹关镇","points":1308,"growth":765,"status":"active","createdAt":1791561600000},

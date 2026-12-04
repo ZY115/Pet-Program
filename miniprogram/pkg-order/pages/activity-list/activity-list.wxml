@@ -1,0 +1,25 @@
+<view class="page">
+  <scroll-view scroll-x class="chips" enhanced show-scrollbar="{{false}}">
+    <view wx:for="{{tabs}}" wx:key="key" class="chip {{tab === item.key ? 'chip--on' : ''}}" data-key="{{item.key}}" bindtap="onTab">{{item.label}}</view>
+  </scroll-view>
+  <state-view status="{{listStatus}}" error-msg="{{listError}}" empty-text="{{tab === 'mine' ? '还没有报名任何活动' : '暂无活动'}}" bind:retry="load">
+    <view class="section">
+      <view wx:for="{{list}}" wx:key="key" class="act" data-id="{{item._id}}" data-enrollment="{{tab === 'mine' ? item.enrollmentId : ''}}" bindtap="open">
+        <view class="act-cover">
+          <cover image="{{item.cover}}" text="{{item.typeName}}" radius="16rpx" />
+        </view>
+        <view class="act-body">
+          <view class="act-title ellipsis-2">{{item.title}}</view>
+          <view class="muted">{{item.timeText}} · {{item.placeName}}</view>
+          <view class="act-meta">
+            <text class="tag tag--{{item.tone}}">{{item.statusText}}</text>
+            <text wx:if="{{item.needReview}}" class="tag tag--gray">需资格审核</text>
+            <text wx:if="{{item.myStatusText}}" class="tag mine">{{item.myStatusText}}</text>
+            <text class="price act-price">{{item.priceText}}</text>
+          </view>
+        </view>
+      </view>
+    </view>
+  </state-view>
+  <demo-badge />
+</view>

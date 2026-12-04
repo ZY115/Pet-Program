@@ -1,0 +1,2 @@
+:host { display: block; }
+.qr { width: 400rpx; height: 400rpx; }

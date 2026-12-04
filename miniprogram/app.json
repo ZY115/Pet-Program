@@ -8,15 +8,65 @@
     "pages/debug/debug"
   ],
   "subPackages": [
-    { "root": "pkg-place", "name": "place", "pages": ["pages/detail/detail"] },
-    { "root": "pkg-trip", "name": "trip", "pages": ["pages/route-detail/route-detail"] },
-    { "root": "pkg-order", "name": "order", "pages": ["pages/order-list/order-list"] },
-    { "root": "pkg-community", "name": "community", "pages": ["pages/note-detail/note-detail"] },
-    { "root": "pkg-service", "name": "service", "pages": ["pages/wiki/wiki"] }
+    {
+      "root": "pkg-place",
+      "name": "place",
+      "pages": [
+        "pages/detail/detail"
+      ]
+    },
+    {
+      "root": "pkg-trip",
+      "name": "trip",
+      "pages": [
+        "pages/route-detail/route-detail",
+        "pages/roadbook/roadbook"
+      ]
+    },
+    {
+      "root": "pkg-order",
+      "name": "order",
+      "pages": [
+        "pages/order-list/order-list",
+        "pages/activity-list/activity-list",
+        "pages/activity-detail/activity-detail",
+        "pages/enrollment/enrollment"
+      ]
+    },
+    {
+      "root": "pkg-community",
+      "name": "community",
+      "pages": [
+        "pages/note-detail/note-detail",
+        "pages/publish/publish"
+      ]
+    },
+    {
+      "root": "pkg-service",
+      "name": "service",
+      "pages": [
+        "pages/wiki/wiki",
+        "pages/points/points",
+        "pages/mall/mall",
+        "pages/article/article",
+        "pages/external/external"
+      ]
+    }
   ],
   "preloadRule": {
-    "pages/index/index": { "network": "all", "packages": ["place", "trip"] },
-    "pages/map/map": { "network": "all", "packages": ["place"] }
+    "pages/index/index": {
+      "network": "all",
+      "packages": [
+        "place",
+        "trip"
+      ]
+    },
+    "pages/map/map": {
+      "network": "all",
+      "packages": [
+        "place"
+      ]
+    }
   },
   "window": {
     "navigationBarBackgroundColor": "#2E8B63",
@@ -31,11 +81,26 @@
     "selectedColor": "#2E8B63",
     "backgroundColor": "#FFFFFF",
     "list": [
-      { "pagePath": "pages/index/index", "text": "首页" },
-      { "pagePath": "pages/map/map", "text": "地图" },
-      { "pagePath": "pages/route/route", "text": "路线" },
-      { "pagePath": "pages/community/community", "text": "宠友圈" },
-      { "pagePath": "pages/mine/mine", "text": "我的" }
+      {
+        "pagePath": "pages/index/index",
+        "text": "首页"
+      },
+      {
+        "pagePath": "pages/map/map",
+        "text": "地图"
+      },
+      {
+        "pagePath": "pages/route/route",
+        "text": "路线"
+      },
+      {
+        "pagePath": "pages/community/community",
+        "text": "宠友圈"
+      },
+      {
+        "pagePath": "pages/mine/mine",
+        "text": "我的"
+      }
     ]
   },
   "usingComponents": {
@@ -47,9 +112,13 @@
     "place-card": "/components/place-card/place-card",
     "dev-placeholder": "/components/dev-placeholder/dev-placeholder"
   },
-  "requiredPrivateInfos": ["getLocation"],
+  "requiredPrivateInfos": [
+    "getLocation"
+  ],
   "permission": {
-    "scope.userLocation": { "desc": "用于展示附近的宠物友好场所与距离" }
+    "scope.userLocation": {
+      "desc": "用于展示附近的宠物友好场所与距离"
+    }
   },
   "lazyCodeLoading": "requiredComponents",
   "style": "v2",

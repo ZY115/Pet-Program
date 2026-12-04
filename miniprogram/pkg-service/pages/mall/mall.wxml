@@ -1,0 +1,29 @@
+<view class="page">
+  <view class="top">
+    <text>我的积分</text>
+    <text class="top-num">{{points}}</text>
+  </view>
+  <scroll-view scroll-x class="chips" enhanced show-scrollbar="{{false}}">
+    <view wx:for="{{kinds}}" wx:key="key" class="chip {{kind === item.key ? 'chip--on' : ''}}" data-key="{{item.key}}" bindtap="onKind">{{item.label}}</view>
+  </scroll-view>
+  <state-view status="{{productsStatus}}" error-msg="{{productsError}}" empty-text="该分类暂无商品" bind:retry="load">
+    <view class="grid">
+      <view wx:for="{{products}}" wx:key="_id" class="goods">
+        <view class="goods-cover" style="background: {{item.color}}">
+          <text class="goods-icon">{{item.text}}</text>
+          <text wx:if="{{item.soldOut}}" class="goods-out">已兑完</text>
+        </view>
+        <view class="goods-body">
+          <view class="goods-name ellipsis-2">{{item.name}}</view>
+          <view class="row-between">
+            <text class="goods-cost">{{item.pointsCost}}<text class="goods-unit"> 积分</text></text>
+            <text class="muted">余 {{item.stock}}</text>
+          </view>
+          <view class="btn btn--small goods-btn {{item.soldOut || !item.affordable ? 'off' : ''}}" data-id="{{item._id}}" bindtap="exchange">{{item.soldOut ? '已兑完' : item.affordable ? '兑换' : '积分不足'}}</view>
+        </view>
+      </view>
+    </view>
+    <view class="muted note">演示环境：实物商品仅演示兑换流程，不发货；券类兑换后进入"我的券包"。</view>
+  </state-view>
+  <demo-badge />
+</view>

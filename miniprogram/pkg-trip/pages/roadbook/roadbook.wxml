@@ -1,0 +1,23 @@
+<view class="page rb">
+  <!-- 离屏画布：只用于绘制，生成后展示导出的图片 -->
+  <canvas type="2d" id="poster" class="offscreen" style="width: {{W}}px; height: {{MAX_H}}px"></canvas>
+
+  <view wx:if="{{status === 'loading'}}" class="rb-loading">
+    <view class="rb-spinner"></view>
+    <view class="muted">正在生成路书…</view>
+  </view>
+  <view wx:elif="{{status === 'error'}}" class="rb-loading">
+    <view class="muted">{{errorMsg}}</view>
+    <view class="btn btn--ghost btn--small rb-retry" bindtap="generate">重新生成</view>
+  </view>
+  <view wx:else class="rb-body">
+    <image class="rb-img" src="{{poster}}" mode="widthFix" show-menu-by-longpress bindtap="preview" />
+    <view class="muted rb-hint">点击图片预览，长按可转发或保存</view>
+  </view>
+
+  <view class="bar">
+    <button class="btn btn--ghost bar-btn" open-type="share" disabled="{{status !== 'ok'}}">分享给好友</button>
+    <view class="btn bar-btn {{status !== 'ok' ? 'disabled' : ''}}" bindtap="save">保存到相册</view>
+  </view>
+  <privacy-popup />
+</view>

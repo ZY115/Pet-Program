@@ -8,5 +8,6 @@ module.exports = {
   order: require('./order'),
   article: require('./article'),
   home: require('./home'),
-  location: require('./location')
+  location: require('./location'),
+  points: require('./points')
 }

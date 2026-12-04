@@ -20,5 +20,6 @@ module.exports = {
     ongoing: '进行中',
     ended: '已结束'
   },
-  NOTE_STATUS: { published: '已发布', reviewing: '审核中', rejected: '未通过', removed: '已下架', draft: '草稿' }
+  NOTE_STATUS: { published: '已发布', reviewing: '审核中', rejected: '未通过', removed: '已下架', draft: '草稿' },
+  ENROLL_STATUS: { reviewing: '资格审核中', approved: '报名成功', rejected: '审核未通过', verified: '已核销', cancelled: '已取消' }
 }

@@ -19,5 +19,6 @@ module.exports = {
   messages: require('./messages'),
   products: require('./products'),
   lostPets: require('./lostPets'),
-  partners: require('./partners')
+  partners: require('./partners'),
+  enrollments: require('./enrollments')
 }

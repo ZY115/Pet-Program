@@ -1,0 +1,19 @@
+.hero { margin: 24rpx 24rpx 0; padding: 32rpx; border-radius: 24rpx; background: linear-gradient(135deg, #2e8b63, #5bb26f); color: #fff; }
+.hero-label { font-size: 24rpx; opacity: 0.9; }
+.hero-num { font-size: 72rpx; font-weight: 700; line-height: 1.2; }
+.sign { padding: 14rpx 32rpx; border-radius: 999rpx; background: #ff8a3d; color: #fff; font-size: 26rpx; font-weight: 600; }
+.sign--done { background: rgba(255, 255, 255, 0.25); font-weight: 400; }
+.level { margin-top: 24rpx; }
+.level-line { font-size: 24rpx; margin-bottom: 10rpx; opacity: 0.95; }
+.track { height: 12rpx; border-radius: 999rpx; background: rgba(255, 255, 255, 0.3); overflow: hidden; }
+.track--light { margin-top: 16rpx; background: #fff1e6; }
+.fill { height: 100%; border-radius: 999rpx; background: #fff; }
+.fill--accent { background: #ff8a3d; }
+.mall-entry { display: flex; align-items: center; }
+.mall-icon { width: 80rpx; height: 80rpx; line-height: 80rpx; margin-right: 20rpx; border-radius: 20rpx; background: #fff1e6; color: #ff8a3d; text-align: center; font-size: 34rpx; font-weight: 700; }
+.rule { display: flex; padding: 16rpx 0; border-bottom: 1rpx solid #f1f4f2; font-size: 28rpx; }
+.rule-note { margin-top: 12rpx; }
+.led { display: flex; align-items: center; padding: 16rpx 0; border-bottom: 1rpx solid #f1f4f2; font-size: 28rpx; }
+.led:last-child { border-bottom: 0; }
+.led-pts { font-weight: 600; color: #5b6b62; font-variant-numeric: tabular-nums; }
+.led-pts.plus { color: #ff8a3d; }

@@ -4,8 +4,8 @@
 (function () {
   const { el } = AdminApp
   const NAV = [
-    { group: '数据分析', items: [['dashboard', '数据概览', ''], ['business', '经营数据分析', 'M1'], ['venue', '场所运营分析', 'M1'], ['community', '社区与活动分析', 'M1']] },
-    { group: '运营管理', items: [['places', '场所 / 路线管理', 'M2'], ['orders', '订单 / 预订管理', 'M2'], ['users', '用户管理', 'M2'], ['review', '内容审核', 'M2'], ['activities', '活动 / 优惠券管理', 'M2'], ['reports', '数据报表导出', 'M2'], ['settings', '系统设置与权限', 'M2']] }
+    { group: '数据分析', items: [['dashboard', '数据概览', ''], ['business', '经营数据分析', 'M1'], ['venue', '场所运营分析', ''], ['community', '社区与活动分析', 'M1']] },
+    { group: '运营管理', items: [['places', '场所 / 路线管理', 'M2'], ['orders', '订单 / 预订管理', 'M2'], ['users', '用户管理', 'M2'], ['review', '内容审核', ''], ['activities', '活动 / 优惠券管理', 'M2'], ['reports', '数据报表导出', 'M2'], ['settings', '系统设置与权限', 'M2']] }
   ]
   const ROLE_ACCESS = {
     admin: null, // 全部

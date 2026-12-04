@@ -72,3 +72,15 @@ test('路线 1 关联的是报名中的活动', () => {
   expect(a).toBeDefined()
   expect(a.enrollDeadline).toBeGreaterThan(d.meta.anchor)
 })
+
+test('种子数据里"已发生"的时间都早于锚点日 0 点（演示时新发布的内容排在最前）', () => {
+  const PAST = ['createdAt', 'publishedAt', 'lostAt', 'receivedAt', 'paidAt', 'verifiedAt', 'cancelledAt', 'refundAppliedAt', 'refundedAt']
+  const future = []
+  Object.entries(d).forEach(([name, arr]) => {
+    if (!Array.isArray(arr)) return
+    arr.forEach((row) => PAST.forEach((k) => {
+      if (typeof row[k] === 'number' && row[k] > d.meta.anchor) future.push(`${name}.${row._id}.${k}`)
+    }))
+  })
+  expect(future).toEqual([])
+})

@@ -1,0 +1,79 @@
+<view class="page en">
+  <state-view status="{{enStatus}}" error-msg="{{enError}}" bind:retry="refresh">
+    <view class="card head" bindtap="openActivity">
+      <view class="bold">{{en.activity.title}}</view>
+      <view class="muted">{{en.activity.timeText || ''}}{{en.activity.placeName}} · {{en.petName ? '携 ' + en.petName : '未选宠物'}} · {{en.payText}}</view>
+    </view>
+
+    <view class="section card">
+      <view class="steps">
+        <view wx:for="{{steps}}" wx:key="*this" class="step {{index < en.step ? 'done' : index === en.step ? 'now' : ''}}">
+          <view class="step-dot">{{index < en.step ? '✓' : index + 1}}</view>
+          <view class="step-label">{{item}}</view>
+        </view>
+      </view>
+    </view>
+
+    <!-- 审核中 -->
+    <view wx:if="{{en.status === 'reviewing'}}" class="section card state">
+      <view class="spinner"></view>
+      <view class="state-title">资格审核中</view>
+      <view class="muted">已提交疫苗证明，演示环境约 6 秒后自动出结果</view>
+      <image wx:if="{{en.proofImage}}" class="proof" src="{{en.proofImage}}" mode="aspectFill" />
+    </view>
+
+    <!-- 未通过 -->
+    <view wx:elif="{{en.status === 'rejected'}}" class="section card state">
+      <view class="state-icon danger">!</view>
+      <view class="state-title">审核未通过</view>
+      <view class="muted">{{en.rejectReason}}</view>
+      <view class="btn btn--accent btn--small state-btn" bindtap="openActivity">修改后重新报名</view>
+    </view>
+
+    <!-- 已取消 -->
+    <view wx:elif="{{en.status === 'cancelled'}}" class="section card state">
+      <view class="state-title">报名已取消</view>
+      <view class="btn btn--ghost btn--small state-btn" bindtap="openActivity">查看活动</view>
+    </view>
+
+    <!-- 报名成功：出示核销码 -->
+    <view wx:elif="{{en.status === 'approved'}}" class="section card code">
+      <view class="state-title">报名成功 · 到场出示核销码</view>
+      <qr-code text="{{en.qrText}}" />
+      <view class="code-text">{{en.codeText}}</view>
+      <view class="muted">工作人员扫码或输入核销码完成签到</view>
+      <view class="demo-btn" bindtap="simulateVerify">演示：模拟现场工作人员扫码核销</view>
+    </view>
+
+    <!-- 已核销：点位打卡 -->
+    <block wx:elif="{{en.status === 'verified'}}">
+      <view class="section card code">
+        <view class="state-title ok">已核销 · {{en.verifiedText}}</view>
+        <qr-code text="{{en.qrText}}" dim />
+        <view class="muted">核销码已使用</view>
+      </view>
+      <view class="section card">
+        <view class="row-between">
+          <text class="section-title">点位打卡 {{en.doneCount}}/{{en.points.length}}</text>
+          <text class="link" bindtap="openPoints">积分中心 ›</text>
+        </view>
+        <view class="muted">到达点位 {{en.checkinRadiusM}}m 内打卡，每个点位 +20 积分（每日上限 100 分）</view>
+        <view wx:for="{{en.points}}" wx:key="index" class="point">
+          <text class="point-no {{item.checked ? 'checked' : ''}}">{{item.checked ? '✓' : index + 1}}</text>
+          <view class="flex-1" data-id="{{item.placeId}}" bindtap="openPlace">
+            <view>{{item.name}}</view>
+            <view class="muted">{{item.checked ? '已打卡' : item.distanceText ? '距你 ' + item.distanceText + (item.inRange ? '（可打卡）' : '') : ''}}</view>
+          </view>
+          <view wx:if="{{!item.checked}}" class="btn btn--small {{item.inRange ? 'btn--accent' : 'btn--ghost'}} {{busyIndex === index ? 'busy' : ''}}" data-index="{{index}}" bindtap="checkin">打卡</view>
+        </view>
+      </view>
+    </block>
+
+    <view class="section muted meta">报名时间 {{en.createdText}} · 凭证号 {{en._id}}</view>
+    <view wx:if="{{en.status === 'reviewing' || en.status === 'approved'}}" class="section">
+      <view class="btn btn--ghost danger" bindtap="cancel">取消报名</view>
+    </view>
+  </state-view>
+  <demo-badge />
+  <privacy-popup />
+</view>

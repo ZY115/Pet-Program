@@ -1,0 +1,78 @@
+<view class="page ad">
+  <state-view status="{{activityStatus}}" error-msg="{{activityError}}" bind:retry="load">
+    <view class="hero"><cover image="{{activity.cover}}" text="{{activity.typeName}}" /></view>
+
+    <view class="card head">
+      <view class="title">{{activity.title}}</view>
+      <view class="row wrap tags">
+        <text class="tag tag--accent">{{activity.statusText}}</text>
+        <text wx:if="{{activity.needReview}}" class="tag tag--gray">需资格审核</text>
+        <text class="tag tag--gray">剩余 {{activity.remaining}} / {{activity.capacity}} 名额</text>
+      </view>
+      <view class="info"><text class="muted">时间</text><text>{{activity.timeText}}</text></view>
+      <view class="info link" data-id="{{activity.place._id}}" bindtap="openPlace"><text class="muted">地点</text><text>{{activity.placeName}} ›</text></view>
+      <view class="info"><text class="muted">报名截止</text><text>{{activity.deadlineText}}</text></view>
+      <view class="info"><text class="muted">费用</text><text class="price">{{activity.priceText}}</text></view>
+    </view>
+
+    <view wx:if="{{activity.myEnrollment}}" class="section card mine" bindtap="openEnrollment">
+      <view class="row-between">
+        <text class="bold">我的报名</text>
+        <text class="tag">{{activity.myEnrollment.statusText}}</text>
+      </view>
+      <view class="muted">{{activity.myEnrollment.status === 'rejected' ? activity.myEnrollment.rejectReason : '查看报名凭证与打卡进度 ›'}}</view>
+    </view>
+
+    <view class="section card">
+      <view class="section-title">活动介绍</view>
+      <view class="desc">{{activity.desc}}</view>
+      <view wx:if="{{activity.needReview}}" class="review-req">资格要求：{{activity.reviewRequirement}}</view>
+    </view>
+
+    <view class="section card">
+      <view class="section-title">点位打卡<text class="muted">（核销后到达点位 500m 内可打卡得积分）</text></view>
+      <view wx:for="{{activity.checkinPoints}}" wx:key="placeId" class="point" data-id="{{item.placeId}}" bindtap="openPlace">
+        <text class="point-no">{{index + 1}}</text>
+        <text class="flex-1">{{item.name}}</text>
+        <text class="muted">+20 积分 ›</text>
+      </view>
+    </view>
+
+    <view class="bar">
+      <button class="bar-share" open-type="share">分享</button>
+      <view wx:if="{{activity.hasActive}}" class="btn bar-main" bindtap="openEnrollment">查看报名凭证</view>
+      <view wx:elif="{{activity.status === 'enrolling'}}" class="btn btn--accent bar-main" bindtap="openSheet">{{activity.myEnrollment && activity.myEnrollment.status === 'rejected' ? '重新报名' : '立即报名'}}</view>
+      <view wx:else class="btn bar-main disabled">{{activity.statusText}}</view>
+    </view>
+  </state-view>
+
+  <view wx:if="{{sheet}}" class="mask" bindtap="closeSheet">
+    <view class="sheet" catchtap="noop">
+      <view class="sheet-title">报名：{{activity.title}}</view>
+      <view class="sheet-label">参加的宠物</view>
+      <view wx:if="{{pets.length}}" class="row wrap">
+        <view wx:for="{{pets}}" wx:key="_id" class="chip {{petIndex === index ? 'chip--on' : ''}}" data-index="{{index}}" bindtap="pickPet">{{item.name}}</view>
+      </view>
+      <view wx:else class="muted">还没有宠物档案，可直接报名</view>
+
+      <block wx:if="{{activity.needReview}}">
+        <view class="sheet-label">疫苗证明<text class="muted">（资格审核用）</text></view>
+        <view class="proof" bindtap="chooseProof">
+          <image wx:if="{{proof}}" class="proof-img" src="{{proof}}" mode="aspectFill" />
+          <view wx:else class="proof-add">＋ 上传照片</view>
+        </view>
+      </block>
+
+      <view class="sheet-foot">
+        <view>
+          <text class="muted">费用 </text><text class="price">{{activity.priceText}}</text>
+          <view wx:if="{{activity.priceFen}}" class="muted demo-pay">演示环境：模拟支付，不产生真实扣款</view>
+        </view>
+        <view class="btn btn--accent sheet-btn {{submitting ? 'disabled' : ''}}" bindtap="submit">{{activity.priceFen ? '支付并报名' : '提交报名'}}</view>
+      </view>
+    </view>
+  </view>
+
+  <demo-badge />
+  <privacy-popup />
+</view>

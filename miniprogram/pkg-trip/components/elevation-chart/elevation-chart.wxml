@@ -1,0 +1,11 @@
+<view class="ec">
+  <canvas type="2d" id="ele" class="ec-canvas" bindtouchstart="onTouch" bindtouchmove="onTouch" bindtouchend="onTouchEnd" bindtouchcancel="onTouchEnd"></canvas>
+  <block wx:if="{{tip}}">
+    <view class="ec-line" style="left: {{tip.left}}px"></view>
+    <view class="ec-dot" style="left: {{tip.left}}px; top: {{tip.top}}px"></view>
+    <view class="ec-tip {{tip.flip ? 'ec-tip--flip' : ''}}" style="left: {{tip.left}}px">
+      <text class="ec-tip-v">{{tip.h}}m</text>
+      <text class="ec-tip-k">第 {{tip.d}} km</text>
+    </view>
+  </block>
+</view>

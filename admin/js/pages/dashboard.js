@@ -5,6 +5,7 @@
  */
 (function () {
   const { data, fmt, el, escapeHtml, theme, tableView, mountChart } = AdminApp
+  const { tooltipBase, barOption, card } = AdminApp.charts
   const RANGES = [7, 30, 90, 180]
   const KPIS = [
     { key: 'newUsers', label: '新增用户', agg: 'sum', format: fmt.int },
@@ -43,10 +44,6 @@
       if (r.orders < base * 0.5) out.push({ date: r.date, value: r.orders, base })
     })
     return out
-  }
-
-  function tooltipBase(t) {
-    return { backgroundColor: t.surface, borderColor: t.grid, textStyle: { color: t.ink1, fontSize: 12 }, extraCssText: 'box-shadow: 0 4px 16px rgba(0,0,0,.08);' }
   }
 
   function lineOption(t, rows, values, valueFmt, marks) {
@@ -91,44 +88,6 @@
         }
       ]
     }
-  }
-
-  function barOption(t, names, values, valueFmt, horizontal) {
-    const catAxis = {
-      type: 'category',
-      data: names,
-      inverse: horizontal,
-      axisLine: { lineStyle: { color: t.baseline } },
-      axisTick: { show: false },
-      axisLabel: { color: t.ink1, width: horizontal ? 150 : undefined, overflow: 'truncate' }
-    }
-    const valAxis = { type: 'value', splitLine: { lineStyle: { color: t.grid } }, axisLabel: { color: t.ink2, formatter: (v) => fmt.compact(v) } }
-    return {
-      animation: false,
-      grid: { left: 8, right: horizontal ? 48 : 16, top: horizontal ? 8 : 24, bottom: 4, containLabel: true },
-      tooltip: Object.assign(tooltipBase(t), {
-        trigger: 'item',
-        formatter: (p) => `<b>${escapeHtml(valueFmt(p.value))}</b><br/><span style="color:${t.ink2}">${escapeHtml(p.name)}</span>`
-      }),
-      xAxis: horizontal ? valAxis : catAxis,
-      yAxis: horizontal ? catAxis : valAxis,
-      series: [
-        {
-          type: 'bar',
-          data: values,
-          barMaxWidth: 24,
-          itemStyle: { color: t.series1, borderRadius: horizontal ? [0, 4, 4, 0] : [4, 4, 0, 0] },
-          emphasis: { itemStyle: { opacity: 0.8 } },
-          label: { show: true, position: horizontal ? 'right' : 'top', color: t.ink1, fontSize: 11, formatter: (p) => valueFmt(p.value) }
-        }
-      ]
-    }
-  }
-
-  function card(title, sub, chartClass) {
-    const chartNode = el('div', { class: 'chart ' + (chartClass || '') })
-    const node = el('div', { class: 'card' }, [el('h3', { text: title }), el('div', { class: 'sub', text: sub }), chartNode])
-    return { node, chartNode }
   }
 
   function render(root) {

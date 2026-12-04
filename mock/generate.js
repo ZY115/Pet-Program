@@ -219,7 +219,7 @@ function buildUsers() {
     points: 0,
     growth: 0,
     status: 'active',
-    createdAt: u._id === 'u_new' ? at(0, 9) : at(-120)
+    createdAt: u._id === 'u_new' ? at(-1, 9) : at(-120)
   }))
 
   for (let i = 2; i <= 47; i++) {
@@ -415,7 +415,7 @@ function buildActivities(places, routes) {
       cover: { url: '', w: 750, h: 420 },
       desc: `（演示）${type.name}活动介绍：适合各类携宠家庭参与，请遵守文明养犬规范。`,
       routeId: type.key === 'hiking' ? routes[0]._id : null,
-      createdAt: at(start - 20)
+      createdAt: Math.min(at(start - 20), at(-1))
     }
     return activity
   })
@@ -467,7 +467,10 @@ function buildOrders(places, activities, users) {
     const createdAt = at(dayOffset, rng.int(8, 21), rng.int(0, 59))
     const o = { _id: id('o', n++), userId, status, createdAt, paidAt: null, verifiedAt: null, cancelledAt: null, refundAppliedAt: null, refundedAt: null, payDeadlineAt: createdAt + 15 * 60e3 }
     if (isActivity) {
-      const a = rng.pick(activities.filter((x) => x.priceFen > 0))
+      // 活动订单的活动要与订单状态相符：已核销 → 已开始的活动；待支付 / 待使用 / 退款中 → 未开始的活动
+      const paidActs = activities.filter((x) => x.priceFen > 0)
+      const fits = paidActs.filter((x) => (status === 'verified' ? x.startAt < ANCHOR : ['pending_pay', 'paid', 'refunding'].includes(status) ? x.startAt > ANCHOR : true))
+      const a = rng.pick(fits.length ? fits : paidActs)
       Object.assign(o, { type: 'activity', activityId: a._id, placeId: a.placeId, title: a.title, packageName: '活动报名（1 人 1 宠）', priceFen: a.priceFen, quantity: 1, visitDate: a.startAt, slot: '全天' })
     } else {
       const p = rng.pick(bookable)
@@ -498,13 +501,13 @@ function buildOrders(places, activities, users) {
   const veteranPlan = { pending_pay: 2, paid: 6, verified: 10, cancelled: 5, refunding: 3, refunded: 4 }
   for (const [status, count] of Object.entries(veteranPlan)) {
     for (let i = 0; i < count; i++) {
-      const offset = status === 'pending_pay' ? 0 : status === 'paid' ? -rng.int(0, 3) : -rng.int(4, 90)
+      const offset = status === 'pending_pay' ? -1 : status === 'paid' ? -rng.int(1, 3) : -rng.int(4, 90)
       mk('u_0001', status, offset)
     }
   }
   const others = users.filter((u) => !u.persona)
   for (let i = 0; i < 120; i++) {
-    mk(rng.pick(others)._id, rng.weighted([['verified', 60], ['paid', 12], ['cancelled', 14], ['refunded', 8], ['refunding', 3], ['pending_pay', 3]]), -rng.int(0, 170))
+    mk(rng.pick(others)._id, rng.weighted([['verified', 60], ['paid', 12], ['cancelled', 14], ['refunded', 8], ['refunding', 3], ['pending_pay', 3]]), -rng.int(1, 170))
   }
   return orders
 }
@@ -539,7 +542,7 @@ function buildNotes(users, pets, places) {
       status: 'published',
       rejectReason: '',
       sensitiveHits: [],
-      createdAt: at(-rng.int(0, 60), rng.int(7, 22), rng.int(0, 59))
+      createdAt: at(-rng.int(1, 60), rng.int(7, 22), rng.int(0, 59))
     })
   }
   // ---- 边界样本 ----
@@ -577,7 +580,7 @@ function buildComments(notes, users) {
       parentId: null,
       likeCount: rng.int(0, 30),
       status: 'published',
-      createdAt: note.createdAt + rng.int(1, 72) * 3600e3
+      createdAt: Math.min(note.createdAt + rng.int(1, 72) * 3600e3, at(0) - 60e3)
     })
   }
   return comments
@@ -667,7 +670,7 @@ function buildCheckins(users, places) {
   const cats = ['pet_park', 'scenic', 'scenic', 'scenic', 'park', 'park', 'park', 'merchant', 'merchant', 'medical', 'park', 'scenic', 'pet_park', 'merchant', 'park', 'scenic', 'merchant', 'pet_park']
   cats.forEach((c, i) => add('u_0001', rng.pick(online.filter((p) => p.category === c)), -(i * 3 + 1)))
   const others = users.filter((u) => !u.persona)
-  while (list.length < 200) add(rng.pick(others)._id, rng.pick(online), -rng.int(0, 120))
+  while (list.length < 200) add(rng.pick(others)._id, rng.pick(online), -rng.int(1, 120))
   return list
 }
 
@@ -716,7 +719,7 @@ function buildMessages() {
   ]
   return Array.from({ length: 15 }, (_, i) => {
     const [type, title, content] = t[i % t.length]
-    return { _id: id('m', i + 1, 3), userId: 'u_0001', type, title, content, read: i > 4, createdAt: at(-Math.floor(i / 2), 20 - (i % 10), 0) }
+    return { _id: id('m', i + 1, 3), userId: 'u_0001', type, title, content, read: i > 4, createdAt: at(-Math.floor(i / 2) - 1, 20 - (i % 10), 0) }
   })
 }
 
@@ -745,7 +748,7 @@ function buildLostPets(users) {
       petName: rng.pick(V.PET_NAMES),
       species: dog ? 'dog' : 'cat',
       breed: dog ? rng.pick(V.DOG_BREEDS).breed : rng.pick(V.CAT_BREEDS),
-      lostAt: at(-rng.int(0, 20), rng.int(6, 22)),
+      lostAt: at(-rng.int(1, 20), rng.int(6, 22)),
       town: town.name,
       location: jitter(town, 0.01),
       description: '（演示）走失时佩戴红色项圈，性格温顺，怕生。',
@@ -835,6 +838,45 @@ function buildAggregates() {
 }
 
 /* ------------------------------------------------------------------ 组装与输出 */
+/**
+ * 活动报名记录（老用户）。状态流：
+ *   reviewing 待资格审核 → approved 报名成功（待核销）| rejected 未通过
+ *   approved → verified 已核销（可到点位打卡）；approved → cancelled 已取消
+ * 另外留几个"报名中"的活动不报名，供现场演示完整流程。
+ */
+function buildEnrollments(activities) {
+  const r = createRng(SEED + 101) // 独立随机流：新增集合不影响其他数据（含后台日指标）
+  const byId = Object.fromEntries(activities.map((a) => [a._id, a]))
+  const mk = (n, activityId, status, extra) => {
+    const a = byId[activityId]
+    return {
+      _id: id('en', n, 3),
+      activityId,
+      userId: 'u_0001',
+      petId: 'pet_0001',
+      status,
+      needReview: a.needReview,
+      proofImage: null,
+      rejectReason: '',
+      payFen: a.priceFen,
+      paid: a.priceFen > 0,
+      verifyCode: String(r.int(10000000, 99999999)),
+      checkedPoints: [],
+      reviewAt: null,
+      reviewedAt: null,
+      verifiedAt: null,
+      createdAt: a.createdAt + 2 * DAY,
+      ...extra
+    }
+  }
+  const ended = activities.find((a) => a.endAt < ANCHOR && a.title.includes('已结束示例'))
+  const upcoming = activities.find((a) => a._id === 'a_04')
+  return [
+    mk(1, upcoming._id, 'approved', { reviewedAt: upcoming.createdAt + 2 * DAY }),
+    mk(2, ended._id, 'verified', { verifiedAt: ended.startAt + 30 * 60e3, checkedPoints: [0, 1] })
+  ]
+}
+
 function main() {
   const places = buildPlaces()
   const users = buildUsers()
@@ -856,6 +898,8 @@ function main() {
   const products = buildProducts()
   const lostPets = buildLostPets(users)
   const partners = buildPartners(users, routes)
+  // 新增集合用独立随机流生成（见 buildEnrollments），已有数据保持不变
+  const enrollments = buildEnrollments(activities)
 
   const meta = {
     version: 1,
@@ -876,7 +920,7 @@ function main() {
     coupons, userCoupons, notes, comments,
     relations, articles, checkins, challenges,
     pointsLedger: pointsLedger.filter((p) => personaIds.has(p.userId)),
-    messages, products, lostPets, partners
+    messages, products, lostPets, partners, enrollments
   }
 
   const root = path.resolve(__dirname, '..')

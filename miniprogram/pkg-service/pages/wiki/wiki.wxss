@@ -1,2 +1,14 @@
-.stage-row { padding-top: 0; }
-.ext { color: #ff8a3d; }
+.search { margin: 0 24rpx; padding: 16rpx 28rpx; border-radius: 999rpx; background: #fff; font-size: 26rpx; }
+.sub { padding-top: 4rpx; padding-bottom: 4rpx; }
+.chip--s { padding: 6rpx 20rpx; font-size: 22rpx; }
+.art .muted { margin-top: 6rpx; }
+.ext { border: 2rpx solid #ff8a3d; }
+.ext .muted { color: #ff8a3d; }
+.er { padding: 28rpx; border-radius: 24rpx; background: linear-gradient(135deg, #fdecec, #fff5f5); }
+.er-tag { display: inline-block; padding: 2rpx 14rpx; border-radius: 8rpx; background: #e5484d; color: #fff; font-size: 22rpx; }
+.er-name { margin-top: 12rpx; font-size: 32rpx; font-weight: 600; }
+.er-meta { margin-top: 4rpx; color: #b42318; font-size: 24rpx; }
+.er-actions { display: flex; margin-top: 20rpx; }
+.er-btn { margin-right: 16rpx; background: #e5484d; }
+.er-ghost { background: transparent; color: #e5484d; border-color: #e5484d; }
+.note { padding: 16rpx 32rpx 32rpx; font-size: 22rpx; }

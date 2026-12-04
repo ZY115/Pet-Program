@@ -23,7 +23,7 @@
 
   <state-view status="{{overviewStatus}}" error-msg="{{overviewError}}" empty-text="暂时没有推荐内容" bind:retry="load">
     <view wx:if="{{overview.challenge}}" class="section">
-      <view class="challenge" bindtap="openActivity">
+      <view class="challenge" bindtap="openChallenge">
         <view class="bold">{{overview.challenge.title}}</view>
         <view class="muted">{{overview.challenge.participants}} 人参与 · {{overview.challenge.reward}}</view>
       </view>
@@ -50,7 +50,7 @@
         <text class="section-title">近期活动</text>
         <text class="section-more" bindtap="onEntry" data-key="activity">全部 ›</text>
       </view>
-      <view wx:for="{{overview.activities}}" wx:key="_id" class="card act" bindtap="openActivity">
+      <view wx:for="{{overview.activities}}" wx:key="_id" class="card act" data-id="{{item._id}}" bindtap="openActivity">
         <view class="row-between">
           <text class="bold ellipsis flex-1">{{item.title}}</text>
           <text class="tag {{item.status === 'full' ? 'tag--gray' : 'tag--accent'}}">{{item.statusText}}</text>

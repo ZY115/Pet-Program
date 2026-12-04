@@ -19,7 +19,8 @@ const handlers = {
   activity: require('./handlers/activity'),
   order: require('./handlers/order'),
   article: require('./handlers/article'),
-  home: require('./handlers/home')
+  home: require('./handlers/home'),
+  points: require('./handlers/points')
 }
 
 let latencyEnabled = true

@@ -62,8 +62,14 @@ Page({
     wx.showModal({ title: '演示号码', content: `${this.data.place.tel} 为演示占位号码，正式版将调用拨号。`, showCancel: false })
   },
 
-  favorite() {
-    comingSoon('收藏')
+  async favorite() {
+    try {
+      const res = await api.place.favorite(this.id)
+      this.setData({ 'place.favorited': res.favorited })
+      wx.showToast({ title: res.favorited ? '已收藏' : '已取消收藏', icon: 'none' })
+    } catch (e) {
+      wx.showToast({ title: (e && e.msg) || '操作失败', icon: 'none' })
+    }
   },
 
   book() {

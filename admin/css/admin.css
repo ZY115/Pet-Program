@@ -112,3 +112,38 @@ td.num, th.num { text-align: right; font-variant-numeric: tabular-nums; }
   .side { display: none; }
   .tiles { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 }
+
+/* 场所运营分析 / 内容审核 */
+.tiles--5 { grid-template-columns: repeat(5, minmax(0, 1fr)); }
+.tiles--4 { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+.select, .input { padding: 6px 10px; border-radius: 8px; border: 1px solid var(--border); background: var(--surface); color: var(--ink-1); font: inherit; }
+.info-note { margin-bottom: 12px; padding: 10px 14px; border-radius: 10px; background: var(--brand-wash); color: var(--ink-2); font-size: 13px; }
+.review-grid { display: grid; grid-template-columns: minmax(0, 1fr) 300px; gap: 16px; }
+.side-col { display: flex; flex-direction: column; gap: 16px; }
+.table-wrap.tall { max-height: 560px; }
+.queue td { vertical-align: top; }
+.queue .actions { white-space: nowrap; }
+.cell-title { font-weight: 500; }
+.cell-sub { margin-top: 2px; color: var(--ink-2); font-size: 12px; }
+.muted-s { color: var(--ink-2); }
+.row-click { cursor: pointer; }
+.row-click:hover { background: var(--brand-wash); }
+.detail-row td { background: var(--page); }
+.detail-text { line-height: 1.7; margin-bottom: 6px; }
+.hit { background: rgba(220, 60, 61, 0.15); color: var(--status-critical); padding: 0 2px; border-radius: 3px; }
+.hit-tag { display: inline-block; margin: 0 4px 4px 0; padding: 0 6px; border-radius: 4px; background: rgba(220, 60, 61, 0.12); color: var(--status-critical); font-size: 12px; }
+.btn-s { margin-right: 6px; padding: 4px 10px; border-radius: 6px; border: 1px solid var(--border); background: var(--surface); color: var(--ink-1); cursor: pointer; font: inherit; font-size: 12px; }
+.btn-s.ok { border-color: var(--brand); color: var(--brand); }
+.btn-s.danger { border-color: var(--status-critical); color: var(--status-critical); }
+.empty { text-align: center; color: var(--ink-2); padding: 24px; }
+.word-list { display: flex; flex-wrap: wrap; gap: 6px; margin: 10px 0; }
+.word { display: inline-flex; align-items: center; padding: 2px 4px 2px 10px; border-radius: 999px; background: var(--page); font-size: 13px; }
+.word-x { margin-left: 4px; border: 0; background: transparent; color: var(--ink-2); cursor: pointer; font-size: 14px; }
+.word-add { display: flex; gap: 6px; }
+.word-add .input { flex: 1; min-width: 0; }
+.log { margin: 10px 0; max-height: 280px; overflow: auto; }
+.log-item { padding: 8px 0; border-bottom: 1px solid var(--grid); font-size: 13px; }
+@media (max-width: 1200px) {
+  .tiles--5, .tiles--4 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .review-grid { grid-template-columns: minmax(0, 1fr); }
+}

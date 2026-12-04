@@ -1,24 +1,57 @@
-<view class="page">
+<view class="page nd">
   <state-view status="{{noteStatus}}" error-msg="{{noteError}}" bind:retry="load">
-    <swiper wx:if="{{note.images.length}}" class="gallery" indicator-dots>
-      <swiper-item wx:for="{{note.images}}" wx:key="index"><cover image="{{item}}" text="图片 {{index + 1}}/{{note.images.length}}" /></swiper-item>
-    </swiper>
-    <view wx:elif="{{note.video}}" class="gallery"><cover image="{{note.video.cover}}" text="视频占位 · {{note.video.durationSec}} 秒" /></view>
-    <view class="section card">
-      <view class="bold title">{{note.title}}</view>
-      <view class="content">{{note.content}}</view>
-      <view class="topics"><text wx:for="{{note.topics}}" wx:key="*this" class="tag">{{item}}</text></view>
-      <view class="muted">{{note.author.nickname}} · {{note.timeText}}<text wx:if="{{note.place}}"> · {{note.place.name}}</text></view>
-      <view class="muted">♥ {{note.likeCount}} · 评论 {{note.commentCount}} · 收藏 {{note.favoriteCount}}</view>
+    <view wx:if="{{note.status !== 'published'}}" class="review review--{{note.status}}">
+      <view wx:if="{{note.status === 'reviewing'}}" class="spin"></view>
+      <text class="bold">{{note.statusText}}</text>
+      <text wx:if="{{note.status === 'reviewing'}}">：仅自己可见，演示环境约 6 秒后出结果</text>
+      <text wx:else>：{{note.rejectReason}}</text>
     </view>
-    <dev-placeholder title="互动功能" desc="点赞、评论、收藏、关注、举报在 M1 完成；评论列表已接通数据。" />
-    <view class="section card">
-      <view class="section-title">评论</view>
-      <view wx:if="{{!note.comments.length}}" class="muted">还没有评论</view>
-      <view wx:for="{{note.comments}}" wx:key="_id" class="cm">
-        <text class="bold">{{item.author.nickname}}：</text>{{item.content}}
-        <text class="muted"> {{item.timeText}}</text>
+
+    <view class="author">
+      <view class="avatar">{{note.initial}}</view>
+      <view class="flex-1">
+        <view class="bold">{{note.author.nickname}}</view>
+        <view class="muted">{{note.timeText}}<text wx:if="{{note.petName}}"> · 和 {{note.petName}}</text></view>
       </view>
+    </view>
+
+    <swiper wx:if="{{note.images.length}}" class="gallery" indicator-dots indicator-active-color="#2E8B63">
+      <swiper-item wx:for="{{note.images}}" wx:key="index" data-index="{{index}}" bindtap="previewImage">
+        <cover image="{{item}}" text="图片 {{index + 1}}/{{note.images.length}}" />
+      </swiper-item>
+    </swiper>
+    <view wx:elif="{{note.video}}" class="gallery">
+      <video wx:if="{{note.video.url}}" class="video" src="{{note.video.url}}" poster="{{note.video.cover.url}}" />
+      <cover wx:else image="{{note.video.cover}}" text="视频占位 · {{note.video.durationSec}} 秒" />
+    </view>
+
+    <view class="body">
+      <view class="title">{{note.title}}</view>
+      <view class="content">{{note.content}}</view>
+      <view class="topics"><text wx:for="{{note.topics}}" wx:key="*this" class="topic">{{item}}</text></view>
+      <view wx:if="{{note.place}}" class="place" bindtap="openPlace">📍 {{note.place.name}} ›</view>
+    </view>
+
+    <view class="section">
+      <view class="section-title">评论 {{note.commentCount}}</view>
+      <view wx:if="{{!note.comments.length}}" class="muted empty">还没有评论，来说两句吧</view>
+      <view wx:for="{{note.comments}}" wx:key="_id" class="cm">
+        <view class="cm-avatar">{{item.initial}}</view>
+        <view class="flex-1">
+          <view class="muted">{{item.author.nickname}} · {{item.timeText}}</view>
+          <view class="cm-text">{{item.content}}</view>
+        </view>
+      </view>
+    </view>
+
+    <view class="bar">
+      <input class="bar-input" placeholder="说点什么…" value="{{draft}}" confirm-type="send" bindinput="onDraft" bindconfirm="send" />
+      <view wx:if="{{draft}}" class="bar-send" bindtap="send">发送</view>
+      <block wx:else>
+        <view class="bar-act {{note.liked ? 'on' : ''}}" bindtap="like">{{note.liked ? '♥' : '♡'}} {{note.likeText}}</view>
+        <view class="bar-act {{note.favorited ? 'on-fav' : ''}}" bindtap="favorite">{{note.favorited ? '★' : '☆'}} {{note.favoriteCount}}</view>
+        <button class="bar-act bar-share" open-type="share">分享</button>
+      </block>
     </view>
   </state-view>
   <demo-badge />

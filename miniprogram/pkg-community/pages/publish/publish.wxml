@@ -1,0 +1,58 @@
+<view class="page pub">
+  <view wx:if="{{hasDraft}}" class="draft">已恢复上次未发布的草稿 <text class="link" bindtap="clearDraft">清空</text></view>
+
+  <view class="card">
+    <view class="media">
+      <block wx:if="{{video}}">
+        <view class="media-item">
+          <video class="media-img" src="{{video.url}}" poster="{{video.cover.url}}" controls="{{false}}" show-center-play-btn />
+          <view class="media-del" catchtap="removeVideo">×</view>
+          <text class="media-tag">视频 {{video.durationSec}}s</text>
+        </view>
+      </block>
+      <block wx:else>
+        <view wx:for="{{images}}" wx:key="url" class="media-item" data-index="{{index}}" bindtap="previewImage">
+          <image class="media-img" src="{{item.url}}" mode="aspectFill" />
+          <view class="media-del" data-index="{{index}}" catchtap="removeImage">×</view>
+        </view>
+        <view wx:if="{{images.length < 9}}" class="media-item media-add" bindtap="addMedia">
+          <text class="add-plus">＋</text>
+          <text class="muted">{{images.length ? images.length + '/9' : '图片 / 视频'}}</text>
+        </view>
+      </block>
+    </view>
+
+    <input class="title" placeholder="填写标题会有更多赞哦（30 字内）" maxlength="30" value="{{title}}" bindinput="onTitle" />
+    <textarea class="content" placeholder="分享携宠出行的路线、体验和避坑提示…" maxlength="1000" value="{{content}}" bindinput="onContent" auto-height />
+    <view class="count muted">{{content.length}}/1000</view>
+  </view>
+
+  <view class="section card">
+    <view class="label">添加话题<text class="muted">（最多 3 个）</text></view>
+    <view class="row wrap">
+      <view wx:for="{{topics}}" wx:key="*this" class="chip {{picked[item] ? 'chip--on' : ''}}" data-topic="{{item}}" bindtap="toggleTopic">{{item}}</view>
+    </view>
+  </view>
+
+  <view class="section card">
+    <picker range="{{places}}" range-key="name" bindchange="onPlace">
+      <view class="row-between opt">
+        <text>关联地点</text>
+        <text class="muted ellipsis opt-v">{{placeIndex >= 0 ? places[placeIndex].name : '选择附近的宠物友好场所'}} ›</text>
+      </view>
+    </picker>
+    <view wx:if="{{pets.length}}" class="opt">
+      <text>出镜宠物</text>
+      <view class="row wrap pets">
+        <view wx:for="{{pets}}" wx:key="_id" class="chip {{petIndex === index ? 'chip--on' : ''}}" data-index="{{index}}" bindtap="onPet">{{item.name}}</view>
+      </view>
+    </view>
+  </view>
+
+  <view class="muted tip">发布内容将经过审核（机审 + 人工复核），请遵守文明养宠规范。演示环境约 6 秒后出审核结果。</view>
+
+  <view class="bar">
+    <view class="btn bar-main {{submitting ? 'busy' : ''}}" bindtap="submit">发布</view>
+  </view>
+  <privacy-popup />
+</view>

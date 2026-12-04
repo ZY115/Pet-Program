@@ -1,0 +1,34 @@
+.en { padding-bottom: 60rpx; }
+.head { margin: 16rpx 24rpx 0; }
+.head .muted { margin-top: 6rpx; }
+.steps { display: flex; }
+.step { flex: 1; display: flex; flex-direction: column; align-items: center; position: relative; color: #8a9690; font-size: 22rpx; }
+.step::before { content: ''; position: absolute; top: 22rpx; left: -50%; width: 100%; height: 4rpx; background: #e5ebe8; z-index: 0; }
+.step:first-child::before { display: none; }
+.step.done::before, .step.now::before { background: #2e8b63; }
+.step-dot { position: relative; z-index: 1; width: 44rpx; height: 44rpx; line-height: 44rpx; border-radius: 50%; background: #e5ebe8; color: #fff; text-align: center; font-size: 22rpx; }
+.step.done .step-dot { background: #2e8b63; }
+.step.now .step-dot { background: #ff8a3d; }
+.step.done, .step.now { color: #1f2a24; }
+.step-label { margin-top: 8rpx; }
+.state { display: flex; flex-direction: column; align-items: center; padding: 48rpx 24rpx; text-align: center; }
+.state-title { margin: 16rpx 0 8rpx; font-size: 32rpx; font-weight: 600; }
+.state-title.ok { color: #2e8b63; }
+.state-icon { width: 88rpx; height: 88rpx; line-height: 88rpx; border-radius: 50%; font-size: 44rpx; font-weight: 700; }
+.state-icon.danger { background: #fdecec; color: #e5484d; }
+.state-btn { margin-top: 24rpx; }
+.spinner { width: 64rpx; height: 64rpx; border-radius: 50%; border: 6rpx solid #e6f3ec; border-top-color: #2e8b63; animation: spin 0.9s linear infinite; }
+@keyframes spin { to { transform: rotate(360deg); } }
+.proof { width: 160rpx; height: 160rpx; margin-top: 20rpx; border-radius: 12rpx; }
+.code { display: flex; flex-direction: column; align-items: center; padding: 32rpx 24rpx; }
+.code-text { margin: 12rpx 0 4rpx; font-size: 40rpx; font-weight: 700; letter-spacing: 6rpx; font-variant-numeric: tabular-nums; }
+.demo-btn { margin-top: 24rpx; padding: 12rpx 28rpx; border-radius: 999rpx; border: 2rpx dashed #ff8a3d; color: #ff8a3d; font-size: 24rpx; }
+.point { display: flex; align-items: center; padding: 20rpx 0; border-bottom: 1rpx solid #f1f4f2; font-size: 28rpx; }
+.point:last-child { border-bottom: 0; }
+.point-no { width: 44rpx; height: 44rpx; line-height: 44rpx; margin-right: 16rpx; border-radius: 50%; background: #e5ebe8; color: #5b6b62; text-align: center; font-size: 22rpx; flex-shrink: 0; }
+.point-no.checked { background: #2e8b63; color: #fff; }
+.busy { opacity: 0.5; }
+.link { color: #2e8b63; font-size: 24rpx; }
+.meta { text-align: center; font-size: 22rpx; }
+.danger { color: #e5484d !important; border-color: #e5484d !important; }
+.code .muted { margin-top: 12rpx; }

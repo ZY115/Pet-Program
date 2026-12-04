@@ -1,6 +1,6 @@
 const geo = require('../../../utils/geo')
 const openHours = require('../../../utils/open-hours')
-const { paginate, notFound } = require('../helpers')
+const { paginate, notFound, requireUser, toggleRelation } = require('../helpers')
 
 function categoryMap(ctx) {
   const map = {}
@@ -52,6 +52,7 @@ module.exports = {
     if (kw) rows = rows.filter((p) => p.name.indexOf(kw) >= 0 || p.address.indexOf(kw) >= 0 || p.tags.some((t) => t.indexOf(kw) >= 0))
     if (payload.accessLevels && payload.accessLevels.length) rows = rows.filter((p) => payload.accessLevels.indexOf(p.access.level) >= 0)
     if (payload.bookable) rows = rows.filter((p) => p.packages.length > 0)
+    if (payload.emergency24h) rows = rows.filter((p) => p.emergency24h)
     let list = rows.map((p) => summarize(p, ctx, cats))
     if (payload.onlyOpen) list = list.filter((p) => p.openStatus.open)
     const sort = payload.sort || (ctx.origin ? 'distance' : 'default')
@@ -84,5 +85,14 @@ module.exports = {
       checkinCount: ctx.db.where('checkins', (c) => c.placeId === place._id).length,
       favorited
     })
-  }
+  },
+
+  favorite(payload, ctx) {
+    requireUser(ctx)
+    const place = ctx.db.get('places', payload.id)
+    if (!place || place.status !== 'online') throw notFound('场所')
+    return { favorited: toggleRelation(ctx, 'fav_place', place._id) }
+  },
+
+  summarize
 }

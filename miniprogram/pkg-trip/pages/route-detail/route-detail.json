@@ -1,1 +1,1 @@
-{ "navigationBarTitleText": "路线详情", "usingComponents": {} }
+{ "navigationBarTitleText": "路线详情", "usingComponents": { "elevation-chart": "/pkg-trip/components/elevation-chart/elevation-chart" } }

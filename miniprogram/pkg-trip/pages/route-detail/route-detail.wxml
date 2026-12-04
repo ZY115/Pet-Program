@@ -1,24 +1,99 @@
-<view class="page">
-  <dev-placeholder title="路线详情（简版）" desc="已接通数据：时间轴、补给点、避坑提示、费用预估。海拔剖面图、轨迹地图、路书海报与报名入口在 M1 完成。" />
+<view class="page rd">
   <state-view status="{{routeStatus}}" error-msg="{{routeError}}" bind:retry="load">
-    <view class="section card">
-      <view class="section-title">{{route.title}}</view>
-      <view class="muted">{{route.themeName}} · {{route.distanceKm}}km · 爬升 {{route.climbM}}m · {{route.difficultyText}} · {{route.surface}}</view>
-      <view class="muted">{{route.elevationText}} · 预估 {{route.costText}}</view>
+    <view class="hero">
+      <cover image="{{route.cover}}" text="{{route.themeName}}" />
+      <view class="hero-mask">
+        <text class="hero-theme">{{route.themeName}}</text>
+        <view class="hero-title">{{route.title}}</view>
+      </view>
     </view>
+
+    <view class="stats card">
+      <view class="stat"><view class="stat-v">{{route.distanceKm}}<text class="stat-u">km</text></view><view class="muted">全程</view></view>
+      <view class="stat"><view class="stat-v">{{route.climbM}}<text class="stat-u">m</text></view><view class="muted">累计爬升</view></view>
+      <view class="stat"><view class="stat-v">{{route.difficultyText}}</view><view class="muted">难度</view></view>
+      <view class="stat"><view class="stat-v">{{route.daysText}}</view><view class="muted">建议时长</view></view>
+    </view>
+
+    <view class="section card">
+      <view class="section-title">宠物适配度</view>
+      <view class="fit">
+        <view class="fit-row"><text class="muted">适合犬型</text><text>{{route.sizeText}}</text></view>
+        <view class="fit-row"><text class="muted">能否下水</text><text class="{{route.waterOk ? 'ok' : 'warn'}}">{{route.waterOk ? '有可下水区域' : '不建议下水'}}</text></view>
+        <view class="fit-row"><text class="muted">路面</text><text>{{route.surface}}</text></view>
+        <view class="fit-row"><text class="muted">季节</text><text>{{route.seasonText}}</text></view>
+      </view>
+    </view>
+
+    <view class="section card">
+      <view class="row-between">
+        <text class="section-title">轨迹地图</text>
+        <text class="muted">点击点位查看详情</text>
+      </view>
+      <map class="track-map" markers="{{markers}}" polyline="{{polyline}}" include-points="{{includePoints}}" bindmarkertap="onMarkerTap" enable-zoom enable-scroll></map>
+    </view>
+
+    <view class="section card">
+      <view class="row-between">
+        <text class="section-title">海拔剖面</text>
+        <text class="muted">按住图表拖动查看</text>
+      </view>
+      <elevation-chart profile="{{route.elevation}}" />
+    </view>
+
     <view class="section card">
       <view class="section-title">行程时间轴</view>
-      <view wx:for="{{route.timeline}}" wx:key="index" class="tl">
-        <text class="tl-time">{{item.time}}</text>
-        <view class="flex-1">
-          <view><text class="tag tag--gray">{{item.kindText}}</text>{{item.title}}</view>
-          <view class="muted">{{item.desc}}</view>
+      <view class="tl">
+        <view wx:for="{{route.timeline}}" wx:key="index" class="tl-item" data-place="{{item.placeId}}" bindtap="openStop">
+          <view class="tl-time">{{item.time}}</view>
+          <view class="tl-axis">
+            <view class="tl-dot" style="background: {{item.kindColor}}">{{item.seq}}</view>
+            <view wx:if="{{index < route.timeline.length - 1}}" class="tl-bar"></view>
+          </view>
+          <view class="tl-body">
+            <view class="tl-title"><text class="tl-kind" style="color: {{item.kindColor}}">{{item.kindText}}</text>{{item.title}}<text wx:if="{{item.clickable}}" class="muted"> ›</text></view>
+            <view class="muted">{{item.desc}}</view>
+            <view class="tl-meta">
+              <text wx:if="{{item.distanceKm}}">{{item.distanceKm}}km</text>
+              <text wx:if="{{item.durationMin}}"> · 停留 {{item.durationMin}} 分钟</text>
+              <text wx:if="{{item.supplyText}}" class="tl-supply"> · 补给：{{item.supplyText}}</text>
+            </view>
+          </view>
         </view>
       </view>
     </view>
+
     <view class="section card">
       <view class="section-title">避坑提示</view>
-      <view wx:for="{{route.tips}}" wx:key="type" class="muted tip">· {{item.text}}</view>
+      <view wx:for="{{route.tips}}" wx:key="type" class="tip">
+        <text class="tip-icon">{{item.icon}}</text>
+        <text class="flex-1">{{item.text}}</text>
+      </view>
+    </view>
+
+    <view wx:if="{{route.nearby.length}}" class="section">
+      <view class="section-head"><text class="section-title">周边宠物友好食宿</text></view>
+      <view wx:for="{{route.nearby}}" wx:key="_id" class="nearby"><place-card place="{{item}}" /></view>
+    </view>
+
+    <view class="section card">
+      <view class="section-title">费用预估<text class="muted">（1 人 1 宠）</text></view>
+      <view wx:for="{{route.cost.rows}}" wx:key="k" class="fit-row"><text class="muted">{{item.k}}</text><text>{{item.v}}</text></view>
+      <view class="fit-row total"><text>合计</text><text class="price">{{route.cost.totalText}}</text></view>
+    </view>
+
+    <view wx:if="{{route.activity}}" class="section card act" bindtap="openActivity">
+      <view class="row-between">
+        <text class="bold">配套活动报名</text>
+        <text class="tag tag--accent">{{route.activity.statusText}}</text>
+      </view>
+      <view class="act-title">{{route.activity.title}}</view>
+      <view class="muted">{{route.activity.timeText}} · {{route.activity.priceText}} · 去报名 ›</view>
+    </view>
+
+    <view class="bar">
+      <button class="bar-share" open-type="share">分享</button>
+      <view class="btn bar-main" bindtap="makeRoadbook">一键生成携宠路书</view>
     </view>
   </state-view>
   <demo-badge />

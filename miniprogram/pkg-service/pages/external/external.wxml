@@ -1,0 +1,20 @@
+<view class="page ext">
+  <view class="card hero">
+    <view class="hero-icon">犬</view>
+    <view class="hero-title">蓉城犬管 · 办理入口</view>
+    <view class="muted">成都市养犬管理相关业务的线上办理入口（示意）</view>
+    <view class="svc">
+      <text wx:for="{{services}}" wx:key="*this" class="tag">{{item}}</text>
+    </view>
+    <view class="muted svc-note">以上业务为示意，以对方平台实际提供的服务为准</view>
+    <view class="btn go" bindtap="go">前往办理</view>
+  </view>
+  <view class="section card">
+    <view class="section-title">正式版的两种接入方式（待甲方确认）</view>
+    <view wx:for="{{plans}}" wx:key="title" class="plan">
+      <view class="bold">{{item.title}}</view>
+      <view class="muted">{{item.desc}}</view>
+    </view>
+  </view>
+  <demo-badge />
+</view>

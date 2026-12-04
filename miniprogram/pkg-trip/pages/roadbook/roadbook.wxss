@@ -1,0 +1,14 @@
+.rb { padding-bottom: calc(160rpx + env(safe-area-inset-bottom)); }
+.offscreen { position: fixed; left: -3000px; top: 0; }
+.rb-loading { display: flex; flex-direction: column; align-items: center; padding: 200rpx 0; }
+.rb-spinner { width: 56rpx; height: 56rpx; margin-bottom: 24rpx; border-radius: 50%; border: 6rpx solid #e6f3ec; border-top-color: #2e8b63; animation: spin 0.9s linear infinite; }
+@keyframes spin { to { transform: rotate(360deg); } }
+.rb-retry { margin-top: 24rpx; }
+.rb-body { padding: 24rpx; }
+.rb-img { width: 100%; border-radius: 16rpx; box-shadow: 0 8rpx 32rpx rgba(0, 0, 0, 0.08); }
+.rb-hint { margin-top: 16rpx; text-align: center; }
+.bar { position: fixed; left: 0; right: 0; bottom: 0; z-index: 50; display: flex; padding: 16rpx 24rpx calc(16rpx + env(safe-area-inset-bottom)); background: #fff; box-shadow: 0 -2rpx 12rpx rgba(0, 0, 0, 0.06); }
+.bar-btn { flex: 1; margin: 0 8rpx !important; width: auto !important; font-size: 28rpx !important; font-weight: normal !important; }
+.bar .btn--ghost { background: transparent !important; color: #2e8b63 !important; }
+.bar .btn--ghost::after { border: 0; }
+.disabled { opacity: 0.5; }

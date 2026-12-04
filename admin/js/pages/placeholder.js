@@ -19,6 +19,7 @@
   }
 
   for (const [key, plan] of Object.entries(PLANS)) {
+    if (AdminApp.pages[key]) continue // 已实现的页面不被占位覆盖
     AdminApp.pages[key] = {
       title: plan.title,
       render(root) {

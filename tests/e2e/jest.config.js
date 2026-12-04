@@ -3,5 +3,7 @@ module.exports = {
   rootDir: '../..',
   testEnvironment: 'node',
   testMatch: ['<rootDir>/tests/e2e/**/*.e2e.test.js'],
+  globalSetup: '<rootDir>/tests/e2e/global-setup.js',
+  globalTeardown: '<rootDir>/tests/e2e/global-teardown.js',
   testTimeout: 120000
 }

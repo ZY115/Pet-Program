@@ -1,4 +1,6 @@
 const { paginate, notFound } = require('../helpers')
+const { activityStatus } = require('../../../utils/activity-status')
+const place = require('./place')
 
 function summarize(r) {
   return {
@@ -50,9 +52,20 @@ module.exports = {
       }
     })
     const activity = r.activityId ? ctx.db.get('activities', r.activityId) : null
+    const cats = {}
+    ctx.db.meta().categories.forEach((c) => {
+      cats[c.key] = c
+    })
+    const nearby = r.nearbyPlaceIds
+      .map((id) => ctx.db.get('places', id))
+      .filter((p) => p && p.status === 'online')
+      .map((p) => place.summarize(p, ctx, cats))
     return Object.assign({}, r, {
       places: placeMap,
-      activity: activity ? { _id: activity._id, title: activity.title, startAt: activity.startAt } : null
+      nearby,
+      activity: activity
+        ? { _id: activity._id, title: activity.title, startAt: activity.startAt, status: activityStatus(activity, ctx.now), priceFen: activity.priceFen }
+        : null
     })
   },
 

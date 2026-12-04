@@ -1,0 +1,8 @@
+.act { display: flex; padding: 20rpx; margin-bottom: 16rpx; border-radius: 24rpx; background: #fff; }
+.act-cover { width: 200rpx; height: 150rpx; flex-shrink: 0; }
+.act-body { flex: 1; min-width: 0; margin-left: 20rpx; display: flex; flex-direction: column; justify-content: space-between; }
+.act-title { font-size: 28rpx; font-weight: 600; line-height: 1.4; }
+.act-meta { display: flex; align-items: center; flex-wrap: wrap; }
+.act-price { margin-left: auto; }
+.tag--green { background: #e6f3ec; color: #1f6b4a; }
+.mine { background: #2e8b63; color: #fff; }

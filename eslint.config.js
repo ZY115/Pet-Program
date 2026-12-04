@@ -28,6 +28,7 @@ module.exports = [
       'admin/vendor/**',
       'admin/data/**',
       'miniprogram/mock-data/**',
+      'miniprogram/**/libs/**',
       'miniprogram/config/build-info.js'
     ]
   },
@@ -58,5 +59,5 @@ module.exports = [
   // 组件测试跑在 jsdom 里
   { files: ['tests/component/**/*.js'], languageOptions: { globals: { ...globals.browser } } },
   // E2E 里 evaluate / mockWxMethod 的回调在小程序逻辑层执行
-  { files: ['tests/e2e/**/*.js'], languageOptions: { globals: { getApp: 'readonly', getCurrentPages: 'readonly', wx: 'readonly' } } }
+  { files: ['tests/e2e/**/*.js', 'scripts/readme-shots.js'], languageOptions: { globals: { getApp: 'readonly', getCurrentPages: 'readonly', wx: 'readonly' } } }
 ]

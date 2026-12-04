@@ -52,6 +52,7 @@ Page({
           { key: 'favorites', label: '我的收藏', value: String(s.favoriteCount) },
           { key: 'coupons', label: '优惠券', value: s.usableCoupons ? `${s.usableCoupons} 张可用` : '' },
           { key: 'messages', label: '消息通知', value: s.unreadMessages ? `${s.unreadMessages} 条未读` : '', hot: s.unreadMessages > 0 },
+          { key: 'enrollments', label: '我的活动报名', value: '' },
           { key: 'points', label: '积分中心', value: `${me.user.points} 分` },
           { key: 'settings', label: '设置与隐私', value: '' }
         ]
@@ -70,7 +71,10 @@ Page({
   },
 
   onMenu(e) {
-    const item = this.data.menus.find((m) => m.key === e.currentTarget.dataset.key)
+    const key = e.currentTarget.dataset.key
+    if (key === 'points') return wx.navigateTo({ url: '/pkg-service/pages/points/points' })
+    if (key === 'enrollments') return wx.navigateTo({ url: '/pkg-order/pages/activity-list/activity-list?tab=mine' })
+    const item = this.data.menus.find((m) => m.key === key)
     comingSoon(item.label, item.key === 'verify' || item.key === 'review' ? 'M2' : 'M1')
   },
 

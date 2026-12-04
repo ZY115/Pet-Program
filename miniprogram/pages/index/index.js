@@ -53,6 +53,8 @@ Page({
     if (key === 'route') return wx.switchTab({ url: '/pages/route/route' })
     if (key === 'wiki') return wx.navigateTo({ url: '/pkg-service/pages/wiki/wiki?kind=wiki' })
     if (key === 'emergency') return wx.navigateTo({ url: '/pkg-service/pages/wiki/wiki?kind=emergency' })
+    if (key === 'activity') return wx.navigateTo({ url: '/pkg-order/pages/activity-list/activity-list' })
+    if (key === 'points') return wx.navigateTo({ url: '/pkg-service/pages/mall/mall' })
     const entry = ENTRIES.find((x) => x.key === key)
     comingSoon(entry.name)
   },
@@ -61,7 +63,12 @@ Page({
     wx.navigateTo({ url: `/pkg-trip/pages/route-detail/route-detail?id=${e.currentTarget.dataset.id}` })
   },
 
-  openActivity() {
-    comingSoon('活动详情与报名')
+  openActivity(e) {
+    wx.navigateTo({ url: `/pkg-order/pages/activity-detail/activity-detail?id=${e.currentTarget.dataset.id}` })
+  },
+
+  openChallenge() {
+    const c = this.data.overview.challenge
+    if (c && c.routeId) wx.navigateTo({ url: `/pkg-trip/pages/route-detail/route-detail?id=${c.routeId}` })
   }
 })

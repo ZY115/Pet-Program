@@ -9,75 +9,23 @@
  *
  * 每条用例开始前都把演示状态固定为：数据与时钟在锚点日 10:00、老用户、城区定位、网络正常，
  * 并清空 Mock 写入，所以断言是确定的。
- * M0 阶段覆盖骨架页面；M1 起按测试方案补齐 E1–E6 主链路。
+ * 业务主链路见 flows.e2e.test.js。
  */
 const fs = require('fs')
 const path = require('path')
-const automator = require('miniprogram-automator')
-const seed = require('../../miniprogram/mock-data/index')
+const { createHarness } = require('./helpers')
 
-const CLI = process.env.WX_CLI || '/Applications/wechatwebdevtools.app/Contents/MacOS/cli'
-const BASE_STATE = {
-  dataSource: 'mock',
-  persona: 'veteran',
-  locationPreset: 'city',
-  network: 'normal',
-  serviceFaults: {},
-  reviewResult: 'approve',
-  rebaseMode: 'anchor',
-  fixedNow: seed.meta.anchor + 10 * 3600e3
-}
-
+const h = createHarness()
 let mp
-
-async function useState(patch) {
-  await mp.evaluate(
-    (state) => {
-      const demo = getApp().globalData.__demo
-      demo.resetData()
-      demo.resetState()
-      demo.setState(state)
-    },
-    Object.assign({}, BASE_STATE, patch)
-  )
-}
-
-/** 轮询小程序逻辑层里的值，直到非空（事件处理是异步的） */
-async function waitEval(fn, timeout = 5000) {
-  const start = Date.now()
-  for (;;) {
-    const v = await mp.evaluate(fn)
-    if (v) return v
-    if (Date.now() - start > timeout) return v
-    await new Promise((r) => setTimeout(r, 200))
-  }
-}
-
-/** 等到页面数据满足条件（Mock 有 200–600ms 模拟延迟） */
-async function waitData(page, predicate, timeout = 8000) {
-  const start = Date.now()
-  for (;;) {
-    const data = await page.data()
-    if (predicate(data)) return data
-    if (Date.now() - start > timeout) throw new Error('等待页面数据超时：' + JSON.stringify(Object.keys(data)))
-    await page.waitFor(200)
-  }
-}
+const useState = h.useState
+const waitEval = h.waitEval
+const waitData = h.waitData
 
 beforeAll(async () => {
-  mp = await automator.launch({ cliPath: CLI, projectPath: path.resolve(__dirname, '../..') })
+  mp = await h.launch()
 })
 
-afterAll(async () => {
-  if (!mp) return
-  // 恢复默认演示状态，避免模拟器停留在测试用的固定日期 / 时钟
-  await mp.evaluate(() => {
-    const demo = getApp().globalData.__demo
-    demo.resetData()
-    demo.resetState()
-  })
-  await mp.close()
-})
+afterAll(() => h.close())
 
 /**
  * 平台配置检查：换 AppID（如切到甲方正式号）后先跑这一条。

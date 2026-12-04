@@ -23,6 +23,10 @@ async function getCurrent(opts) {
   const fallback = { lat: env.mapCenter.lat, lng: env.mapCenter.lng, name: env.mapCenter.name }
 
   if (preset === 'fail') return Object.assign({ ok: false, source: 'preset', reason: '演示：模拟定位失败' }, fallback)
+  if (preset === 'custom') {
+    const c = demoState.get().customLocation
+    if (c) return { ok: true, source: 'preset', lat: c.lat, lng: c.lng, name: c.name || '自定义位置' }
+  }
   if (preset !== 'real') return Object.assign({ ok: true, source: 'preset' }, PRESETS[preset] || PRESETS.city)
 
   if (cache && !(opts && opts.force) && Date.now() - cache.at < CACHE_MS) return cache.value
@@ -41,4 +45,10 @@ function clearCache() {
   cache = null
 }
 
-module.exports = { PRESETS, getCurrent, clearCache }
+/** 演示用：把当前位置设为某个点（如活动打卡点），用于展示"到达现场后打卡成功" */
+function simulateArrive(point) {
+  demoState.set({ locationPreset: 'custom', customLocation: { lat: point.lat, lng: point.lng, name: point.name } })
+  clearCache()
+}
+
+module.exports = { PRESETS, getCurrent, clearCache, simulateArrive }

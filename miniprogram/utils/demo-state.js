@@ -15,6 +15,8 @@ const DEFAULTS = Object.freeze({
   reviewResult: 'approve',
   /** 数据日期基准：today = 种子数据整体平移到真实的今天；anchor = 保持在锚点日（测试 / E2E 用，结果确定） */
   rebaseMode: 'today',
+  /** locationPreset = custom 时使用的坐标（活动打卡演示"模拟到达现场"） */
+  customLocation: null,
   /** 业务时钟：null = 真实时间；数字 = 固定在该时刻（时间穿越） */
   fixedNow: null
 })
@@ -35,7 +37,8 @@ const OPTIONS = {
     { value: 'pingle', label: '平乐古镇' },
     { value: 'chengdu', label: '成都市区（远距离）' },
     { value: 'fail', label: '定位失败' },
-    { value: 'real', label: '真实定位' }
+    { value: 'real', label: '真实定位' },
+    { value: 'custom', label: '自定义（打卡演示用）' }
   ],
   network: [
     { value: 'normal', label: '正常' },

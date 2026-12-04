@@ -1,0 +1,62 @@
+<view class="page">
+  <state-view status="{{summaryStatus}}" error-msg="{{summaryError}}" bind:retry="load">
+    <view class="hero">
+      <view class="row-between">
+        <view>
+          <view class="hero-label">我的积分</view>
+          <view class="hero-num">{{summary.points}}</view>
+        </view>
+        <view class="sign {{summary.signedToday ? 'sign--done' : ''}}" bindtap="signIn">{{summary.signedToday ? '今日已签到' : '签到 +5'}}</view>
+      </view>
+      <view class="level">
+        <view class="row-between level-line">
+          <text>Lv.{{summary.level}} 成长值 {{summary.growth}}</text>
+          <text wx:if="{{summary.toNext}}">再得 {{summary.toNext}} 升级</text>
+          <text wx:else>已满级</text>
+        </view>
+        <view class="track"><view class="fill" style="width: {{summary.levelPct}}%"></view></view>
+      </view>
+    </view>
+
+    <view class="section card">
+      <view class="row-between">
+        <text class="bold">今日已得 {{summary.todayEarned}} / {{summary.dailyCap}} 分</text>
+        <text class="muted">每日封顶，防止刷分</text>
+      </view>
+      <view class="track track--light"><view class="fill fill--accent" style="width: {{summary.todayPct}}%"></view></view>
+    </view>
+
+    <view class="section card mall-entry" bindtap="openMall">
+      <view class="mall-icon">兑</view>
+      <view class="flex-1">
+        <view class="bold">积分商城</view>
+        <view class="muted">兑换宠物周边、商户优惠券、免费体检洗护、活动优先报名</view>
+      </view>
+      <text class="muted">›</text>
+    </view>
+
+    <view class="section card">
+      <view class="section-title">怎么赚积分</view>
+      <view wx:for="{{summary.rules}}" wx:key="key" class="rule">
+        <view class="flex-1">
+          <view>{{item.label}}</view>
+          <view class="muted">{{item.desc}}<text wx:if="{{item.geo}}">，{{item.geo}}</text></view>
+        </view>
+      </view>
+      <view class="muted rule-note">发布内容需审核通过后得分；打卡需定位校验；异常行为将人工复核。</view>
+    </view>
+
+    <view class="section card">
+      <view class="section-title">积分明细</view>
+      <view wx:if="{{!ledger.length}}" class="muted">暂无记录</view>
+      <view wx:for="{{ledger}}" wx:key="_id" class="led">
+        <view class="flex-1">
+          <view>{{item.note}}</view>
+          <view class="muted">{{item.timeText}}</view>
+        </view>
+        <text class="led-pts {{item.plus ? 'plus' : ''}}">{{item.sign}}{{item.points}}</text>
+      </view>
+    </view>
+  </state-view>
+  <demo-badge />
+</view>
